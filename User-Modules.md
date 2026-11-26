@@ -10,7 +10,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [shell](#shell) — 1 module
 - [stylix](#stylix) — 1 module
 - [xdg](#xdg) — 1 module
-- [Core](#core) — 2 modules
+- [Core](#core) — 3 modules
 
 ## packages
 
@@ -439,6 +439,14 @@ Core user-module options shared across home-manager modules.
 | Option | Description |
 |---|---|
 | `userSettings.name` | Home-manager username |
+
+### `modules/user/wallpapers.nix`
+
+Deploy repo-managed wallpapers into ~/Pictures/Wallpapers.
+
+| Option | Description |
+|---|---|
+| `userSettings.wallpapers.enable` | deploy wallpapers from nixdots to ~/Pictures/Wallpapers |
 
 
 ---
