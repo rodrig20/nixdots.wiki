@@ -1,0 +1,426 @@
+# System Modules
+
+_Generated from `modules/system/`. Do not edit this page by hand._
+
+Enable options are declared per module; set them under `systemSettings.<name>.enable` or `userSettings.<name>.enable` in the host configuration.
+
+## Contents
+
+- [audio](#audio) — 1 module
+- [boot](#boot) — 2 modules
+- [desktop](#desktop) — 1 module
+- [filesystem](#filesystem) — 2 modules
+- [fonts](#fonts) — 1 module
+- [locale](#locale) — 1 module
+- [networking](#networking) — 2 modules
+- [nix](#nix) — 1 module
+- [packages](#packages) — 14 modules
+- [stylix](#stylix) — 2 modules
+- [users](#users) — 2 modules
+- [Core](#core) — 7 modules
+
+## audio
+
+### `modules/system/audio/default.nix`
+
+PipeWire audio stack.
+
+| Option | Description |
+|---|---|
+| `systemSettings.audio.enable` | audio (PipeWire) |
+
+**Enables:** `security.rtkit`
+
+## boot
+
+### `modules/system/boot/default.nix`
+
+Boot loader (systemd-boot unless Lanzaboote/Secure Boot replaces it); the kernel is chosen per host.
+
+| Option | Description |
+|---|---|
+| `systemSettings.boot.enable` | silent boot (systemd-boot unless Secure Boot replaces it) |
+| `systemSettings.boot.kernelPackages` | Kernel package set (`boot.kernelPackages`) used by this host. Leave as null to use the default NixOS kernel. |
+
+**Enables:** `boot.loader.systemd-boot`
+
+### `modules/system/boot/secureboot.nix`
+
+UEFI Secure Boot via Lanzaboote (requires systemSettings.boot.enable).
+
+One-time setup (keys are NOT created by Nix; they must exist before switch):
+
+1. BIOS -> Secure Boot -> Clear keys / Setup Mode
+2. sudo sbctl create-keys
+3. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
+4. sudo sbctl enroll-keys --microsoft
+5. sbctl verify
+6. BIOS -> Secure Boot -> Enabled (User mode)
+
+Backup /var/lib/sbctl somewhere safe. Recovery if it breaks: BIOS -> Secure Boot -> Disabled.
+
+| Option | Description |
+|---|---|
+| `systemSettings.boot.secureboot.enable` | UEFI Secure Boot via Lanzaboote |
+
+**Packages:** `sbctl`
+
+## desktop
+
+### `modules/system/desktop/default.nix`
+
+Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
+
+| Option | Description |
+|---|---|
+| `systemSettings.desktop.enable` | desktop (Hyprland + GDM + portals) |
+
+**Enables:** `security.polkit`, `services.displayManager.gdm`, `services.gvfs`, `services.xserver`
+
+**Packages:** `xdg-desktop-portal-gtk`
+
+## filesystem
+
+### `modules/system/filesystem/btrfs.nix`
+
+Btrfs mount options: compression and atime behaviour.
+
+| Option | Description |
+|---|---|
+| `systemSettings.btrfs.enable` | btrfs mount options |
+
+### `modules/system/filesystem/fuse.nix`
+
+Allows --allow-other on FUSE mounts (writes user_allow_other to /etc/fuse.conf); without it fusermount rejects the flag.
+
+| Option | Description |
+|---|---|
+| `systemSettings.fuse.allowOther` | user_allow_other in /etc/fuse.conf (--allow-other on FUSE mounts) |
+
+## fonts
+
+### `modules/system/fonts/default.nix`
+
+Fonts: packages only; default font families are owned by Stylix (user module).
+
+| Option | Description |
+|---|---|
+| `systemSettings.fonts.enable` | system font packages |
+
+## locale
+
+### `modules/system/locale/default.nix`
+
+Locale and keyboard layout — Portuguese (Portugal) with English system locale.
+
+| Option | Description |
+|---|---|
+| `systemSettings.locale.enable` | PT/EN locale |
+
+## networking
+
+### `modules/system/networking/default.nix`
+
+Networking and SSH agent.
+
+| Option | Description |
+|---|---|
+| `systemSettings.networking.enable` | networking (NetworkManager + SSH agent) |
+| `systemSettings.networking.hostName` | Network hostname for this machine |
+
+### `modules/system/networking/warp.nix`
+
+Cloudflare WARP: warp-svc daemon + warp-cli.
+
+| Option | Description |
+|---|---|
+| `systemSettings.networking.warp.enable` | Cloudflare WARP client (warp-svc + warp-cli) |
+
+**Enables:** `services.cloudflare-warp`
+
+## nix
+
+### `modules/system/nix/default.nix`
+
+Nix package manager settings: flakes, GC, store optimization.
+
+| Option | Description |
+|---|---|
+| `systemSettings.nix.enable` | nix settings (flakes, GC, store) |
+
+## packages
+
+### `modules/system/packages/btop.nix`
+
+btop: interactive system/process monitor.
+
+| Option | Description |
+|---|---|
+| `systemSettings.btop.enable` | btop (system monitor) |
+
+**Packages:** `btop`
+
+### `modules/system/packages/curl.nix`
+
+Curl HTTP client.
+
+| Option | Description |
+|---|---|
+| `systemSettings.curl.enable` | Curl HTTP client. |
+
+**Packages:** `curl`
+
+### `modules/system/packages/git.nix`
+
+Git available system-wide (recovery TTY, admin).
+
+| Option | Description |
+|---|---|
+| `systemSettings.git.enable` | git (system-wide) |
+
+**Packages:** `git`
+
+### `modules/system/packages/gparted.nix`
+
+| Option | Description |
+|---|---|
+| `systemSettings.gparted.enable` | GParted (Polkit-based launcher) |
+
+**Packages:** `gparted`
+
+### `modules/system/packages/jq.nix`
+
+jq: JSON parsing/transformation command-line tool.
+
+| Option | Description |
+|---|---|
+| `systemSettings.jq.enable` | jq (JSON parsing) |
+
+**Packages:** `jq`
+
+### `modules/system/packages/nh.nix`
+
+nh: Nix helper with pre-activation diffs and generation management.
+
+| Option | Description |
+|---|---|
+| `systemSettings.nh.clean.enable` | periodic nh clean (replaces nix.gc.automatic) |
+| `systemSettings.nh.enable` | nh (Nix helper) |
+| `systemSettings.nh.flake` | Flake directory for NH_FLAKE (enables bare `nh os switch`). |
+
+### `modules/system/packages/ollama.nix`
+
+Ollama local LLM server.
+
+| Option | Description |
+|---|---|
+| `systemSettings.ollama.enable` | Ollama local LLM server |
+
+**Packages:** `ollama`, `ollama-vulkan`
+
+### `modules/system/packages/pciutils.nix`
+
+Hardware diagnosis tools: lspci, lsusb.
+
+| Option | Description |
+|---|---|
+| `systemSettings.pciutils.enable` | pciutils + usbutils (lspci/lsusb) |
+
+**Packages:** `pciutils`, `usbutils`
+
+### `modules/system/packages/tldr.nix`
+
+tldr: simplified, community-driven man pages.
+
+| Option | Description |
+|---|---|
+| `systemSettings.tldr.enable` | tldr (simplified man pages) |
+
+**Packages:** `tldr`
+
+### `modules/system/packages/unzip.nix`
+
+Archive extraction and creation: unzip, zip.
+
+| Option | Description |
+|---|---|
+| `systemSettings.unzip.enable` | unzip + zip |
+
+**Packages:** `unzip`, `zip`
+
+### `modules/system/packages/vim.nix`
+
+Vim system editor.
+
+| Option | Description |
+|---|---|
+| `systemSettings.vim.enable` | Vim system editor. |
+
+**Packages:** `vim`
+
+### `modules/system/packages/virtualisation/libvirt.nix`
+
+Libvirt + QEMU/KVM with virt-manager GUI (imperative VMs in /var/lib/libvirt).
+
+| Option | Description |
+|---|---|
+| `systemSettings.virtualisation.libvirt.enable` | libvirt + QEMU/KVM + virt-manager (imperative VMs with GUI) |
+
+**Enables:** `programs.virt-manager`
+
+**Packages:** `qemu_kvm`, `virtiofsd`
+
+### `modules/system/packages/virtualisation/podman.nix`
+
+Podman: rootless containers with Docker compatibility.
+
+| Option | Description |
+|---|---|
+| `systemSettings.virtualisation.podman.enable` | podman rootless + docker compat |
+
+**Packages:** `buildah`, `podman-compose`, `skopeo`
+
+### `modules/system/packages/wget.nix`
+
+Wget download utility.
+
+| Option | Description |
+|---|---|
+| `systemSettings.wget.enable` | Wget download utility. |
+
+**Packages:** `wget`
+
+## stylix
+
+### `modules/system/stylix/default.nix`
+
+Stylix system theming: GDM greeter + package overlays + root GUI apps.
+
+| Option | Description |
+|---|---|
+| `systemSettings.stylix.enable` | Stylix system theming (GDM + overlays + root apps) |
+
+**Enables:** `programs.dconf`
+
+### `modules/system/stylix/root.nix`
+
+Minimal Stylix profile for root (GTK/Qt) so sudo/polkit GUI apps match the user theme.
+
+## users
+
+### `modules/system/users/default.nix`
+
+User account setup.
+
+| Option | Description |
+|---|---|
+| `systemSettings.users.description` | Full name for the primary user |
+| `systemSettings.users.enable` | user account setup |
+| `systemSettings.users.extraGroups` | Extra groups for the primary user |
+| `systemSettings.users.name` | Primary user account username |
+
+**Enables:** `programs.zsh`
+
+**Packages:** `zsh`
+
+### `modules/system/users/home-manager.nix`
+
+Wires Home Manager to the system user.
+
+## Core
+
+### `modules/system/agenix.nix`
+
+Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the two system-level password hashes consumed by sysusers.
+
+| Option | Description |
+|---|---|
+| `systemSettings.agenix.enable` | agenix (decrypt .age secrets via HM at login) |
+| `systemSettings.agenix.identityPath` | SSH private key used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
+
+### `modules/system/configuration.nix`
+
+Shared base configuration for all hosts.
+
+### `modules/system/disko.nix`
+
+Gate for hosts whose disk layout is declared by disko. Shared modules use it to avoid re-declaring options (e.g. btrfs mount options) that disko owns.
+
+LUKS and TPM2 are per-host choices. Each host sets them in its own configuration.nix; the manual install reads the same options and forwards them to disko as --argstr luks / --argstr tpm2 (plus --argstr passwordFile).
+
+| Option | Description |
+|---|---|
+| `systemSettings.disko.enable` | disko-managed disk layout (fileSystems/swapDevices from the host's disko.nix) |
+| `systemSettings.disko.luks.enable` | LUKS encryption of the btrfs partition that holds root/persistent/home/nix |
+| `systemSettings.disko.luks.tpm2` | TPM2 auto-unlock of the LUKS volume (requires luks.enable) |
+
+### `modules/system/gaze.nix`
+
+Gaze facial authentication: sudo + GDM face login, TPM keyring unlock.
+
+Cameras are set in configuration.nix (systemSettings.gaze.camera.*). gaze only accepts "primary", /dev/videoN or usb:VID:PID — /dev/v4l symlinks are refused for privileged capture. Both spectra share the same device here:
+
+`usb:174f:11b3 -> rgb: /dev/video0 (color), ir: /dev/video2 (mono 8-bit)`
+
+Set either to "" to use the other alone.
+
+One-time setup (faces/keyring are not created by Nix):
+
+1. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
+2. gaze enroll
+3. sudo gaze keyring
+
+Until enrolled, sudo and GDM fall back to the password.
+
+| Option | Description |
+|---|---|
+| `systemSettings.gaze.camera.ir` | IR camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
+| `systemSettings.gaze.camera.parallelCapture` | Parallel RGB + IR capture. |
+| `systemSettings.gaze.camera.rgb` | RGB camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
+| `systemSettings.gaze.enable` | Gaze face authentication (sudo + GDM login, TPM keyring unlock) |
+| `systemSettings.gaze.liveness.enabled` | Anti-spoofing checks. |
+| `systemSettings.gaze.security.level` | Security level; maximum requires both cameras to match. |
+
+### `modules/system/impermanence.nix`
+
+Impermanence with native btrfs roots: hosts/\<name\>/disko.nix declares the persistent subvolumes, and this module recreates the `root` subvolume on every boot. Everything not linked from /persistent is therefore ephemeral.
+
+Persistence is distributed: every module owns its own state and declares it only when both it and impermanence are enabled, i.e.
+
+`environment.persistence.${config.systemSettings.impermanence.persistentStoragePath}`
+
+`= lib.mkIf config.systemSettings.impermanence.enable { ... };`
+
+This module provides those options, the initrd wipe service and the base system state every host needs regardless of which service modules are active.
+
+| Option | Description |
+|---|---|
+| `systemSettings.impermanence.enable` | impermanence (ephemeral btrfs root, persistent data) |
+| `systemSettings.impermanence.persistentStoragePath` | Persistent storage mount point impermanence modules link their state into |
+
+**Packages:** `btrfs-progs`, `coreutils`, `findutils`, `util-linux`
+
+### `modules/system/keyring.nix`
+
+System-level gnome-keyring: D-Bus activation + PAM unlock on login.
+
+| Option | Description |
+|---|---|
+| `systemSettings.keyring.enable` | gnome-keyring (system) |
+
+**Enables:** `services.gnome.gnome-keyring`
+
+### `modules/system/nixcache.nix`
+
+Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Publishing happens in CI (publish-cache.yml); this module only runs the local proxy on localhost:37515, so rebuilds substitute our own paths instead of recompiling them. Signing: private half in the NIX_SIGNING_KEY secret, public half in flake.nix nixConfig (trusted by modules/system/nix, not repeated here).
+
+| Option | Description |
+|---|---|
+| `systemSettings.nixcache.enable` | nixcache-proxy (local substituter for the GHCR binary cache) |
+
+
+---
+
+[← Home](Home)
+
+_Generated automatically by `scripts/generate-wiki.sh`; do not edit manually._
