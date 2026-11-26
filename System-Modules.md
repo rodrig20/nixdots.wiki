@@ -14,7 +14,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [locale](#locale) — 1 module
 - [networking](#networking) — 2 modules
 - [nix](#nix) — 1 module
-- [packages](#packages) — 14 modules
+- [packages](#packages) — 15 modules
 - [stylix](#stylix) — 2 modules
 - [users](#users) — 2 modules
 - [Core](#core) — 7 modules
@@ -159,6 +159,18 @@ btop: interactive system/process monitor.
 | `systemSettings.btop.enable` | btop (system monitor) |
 
 **Packages:** `btop`
+
+### `modules/system/packages/comma.nix`
+
+comma: run nixpkgs binaries without installing them (`, <cmd>`).
+
+| Option | Description |
+|---|---|
+| `systemSettings.comma.enable` | comma (run nixpkgs binaries without installing) |
+
+**Enables:** `programs.nix-index`
+
+**Packages:** `comma`
 
 ### `modules/system/packages/curl.nix`
 
