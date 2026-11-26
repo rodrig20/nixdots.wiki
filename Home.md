@@ -32,6 +32,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 | `impermanence` | github:nix-community/impermanence | nixpkgs → nixpkgs |
 | `lanzaboote` | github:nix-community/lanzaboote/v1.2.0 | nixpkgs → nixpkgs |
 | `nix-cachyos-kernel` | github:xddxdd/nix-cachyos-kernel/release |  |
+| `nix-index-database` | github:nix-community/nix-index-database | nixpkgs → nixpkgs |
 | `nixcache-oci` | github:cmspam/nixcache-oci/838bed6046ff2f0428b49485ebd07269cd0fc399 | nixpkgs → nixpkgs |
 | `nixpkgs` | github:NixOS/nixpkgs/nixos-unstable |  |
 | `stylix` | github:danth/stylix | nixpkgs → nixpkgs |

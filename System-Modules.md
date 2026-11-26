@@ -168,9 +168,7 @@ comma: run nixpkgs binaries without installing them (`, <cmd>`).
 |---|---|
 | `systemSettings.comma.enable` | comma (run nixpkgs binaries without installing) |
 
-**Enables:** `programs.nix-index`
-
-**Packages:** `comma`
+**Enables:** `programs.nix-index-database.comma`
 
 ### `modules/system/packages/curl.nix`
 
