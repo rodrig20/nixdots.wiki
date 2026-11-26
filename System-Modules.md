@@ -75,7 +75,7 @@ Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
 |---|---|
 | `systemSettings.desktop.enable` | desktop (Hyprland + GDM + portals) |
 
-**Enables:** `security.polkit`, `services.displayManager.gdm`, `services.gvfs`, `services.xserver`
+**Enables:** `security.polkit`, `services.gvfs`, `services.xserver`
 
 **Packages:** `xdg-desktop-portal-gtk`
 
