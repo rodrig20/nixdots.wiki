@@ -6,11 +6,11 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 
 ## Contents
 
-- [packages](#packages) — 37 modules
-- [shell](#shell) — 1 module
-- [stylix](#stylix) — 1 module
-- [xdg](#xdg) — 1 module
-- [Core](#core) — 3 modules
+- [packages](#packages): 37 modules
+- [shell](#shell): 1 module
+- [stylix](#stylix): 1 module
+- [xdg](#xdg): 1 module
+- [Core](#core): 3 modules
 
 ## packages
 
@@ -104,7 +104,7 @@ System info display, themed with the Stylix palette.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.fastfetch.enable` | fastfetch — System info display, themed with the Stylix palette. |
+| `userSettings.programs.fastfetch.enable` | fastfetch: System info display, themed with the Stylix palette. |
 
 ### `modules/user/packages/ffmpeg.nix`
 

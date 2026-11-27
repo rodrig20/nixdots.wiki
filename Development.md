@@ -4,42 +4,42 @@ _Generated from `templates/`, `lib/`, `proxy/` and `.github/workflows/`. Do not 
 
 ## Wiki automation
 
-`.github/workflows/update-wiki.yml` runs on pushes to `main` that touch the source directories and on manual dispatch. It runs `scripts/generate-wiki.sh`, checks out `<repo>.wiki`, copies the generated pages and pushes them as `github-actions[bot]`. Wiki pages are therefore a build artifact, not a second place to maintain documentation — manual edits in the wiki are overwritten.
+`.github/workflows/update-wiki.yml` runs on pushes to `main` that touch the source directories and on manual dispatch. It runs `scripts/generate-wiki.sh`, checks out `<repo>.wiki`, copies the generated pages and pushes them as `github-actions[bot]`. Wiki pages are a build artifact, not a second place to maintain documentation. Manual edits in the wiki are overwritten.
 
 ## Templates
 
-- `templates/base/.envrc` — once in the project dir, run: direnv allow
-- `templates/base/flake.nix` — Minimal base flake. Add your own inputs, packages, and devShells here.
+- `templates/base/.envrc`: once in the project dir, run: direnv allow
+- `templates/base/flake.nix`: Minimal base flake. Add your own inputs, packages, and devShells here.
 
 ## Library helpers
 
-- `lib/cache/export.sh` — Export store paths as compressed NARs + narinfo (text written by narinfo.py).
-- `lib/cache/index.sh` — Upload NARs to GHCR and merge the cache-index tag (JSON from merge-index.py).
+- `lib/cache/export.sh`: Export store paths as compressed NARs + narinfo (text written by narinfo.py).
+- `lib/cache/index.sh`: Upload NARs to GHCR and merge the cache-index tag (JSON from merge-index.py).
 - `lib/cache/merge-index.py`
 - `lib/cache/narinfo.py`
-- `lib/cache/oci.sh` — GHCR/OCI registry API: token exchange, blob upload, manifest read/write.
-- `lib/cache/paths.sh` — Discover and build flake outputs, then keep only locally-built (unsigned) paths.
-- `lib/cache/pipeline.sh` — Orchestrate the cache steps in order and write the GitHub Actions summary.
-- `lib/cache/substituter.sh` — Run proxy/main.py on the CI runner so previous uploads are reused, not rebuilt.
-- `lib/cache-builder.sh` — cache-builder.sh — Build, filter, and upload a Nix binary cache to GHCR (OCI). Entry point only: shared defaults and info/err, then sources lib/cache/*.sh (one file per responsibility; the map lives in the README). Derived from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399 and split into files locally, so re-syncing means re-applying that split by hand. Design: each locally-built NAR becomes an OCI blob, each store path a tagged manifest, and a "cache-index" tag maps store hashes to those manifests. Upstream-available paths are never uploaded.
-- `lib/import-dir.nix` — Recursively import modules under a directory, excluding `default.nix`.
-- `lib/stylix-theme.nix` — Shared Stylix palette (scheme + polarity + accent) for system, user and root.
+- `lib/cache/oci.sh`: GHCR/OCI registry API: token exchange, blob upload, manifest read/write.
+- `lib/cache/paths.sh`: Discover and build flake outputs, then keep only locally-built (unsigned) paths.
+- `lib/cache/pipeline.sh`: Orchestrate the cache steps in order and write the GitHub Actions summary.
+- `lib/cache/substituter.sh`: Run proxy/main.py on the CI runner so previous uploads are reused, not rebuilt.
+- `lib/cache-builder.sh`: Build, filter and upload a Nix binary cache to GHCR (OCI). Entry point only: shared defaults and info/err, then sources lib/cache/*.sh (one file per responsibility; the map lives in the README). Derived from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399 and split into files locally, so re-syncing means re-applying that split by hand. Design: each locally-built NAR becomes an OCI blob, each store path a tagged manifest, and a "cache-index" tag maps store hashes to those manifests. Upstream-available paths are never uploaded.
+- `lib/import-dir.nix`: Recursively import modules under a directory, excluding `default.nix`.
+- `lib/stylix-theme.nix`: Shared Stylix palette (scheme + polarity + accent) for system, user and root.
 
 ## Binary cache proxy
 
 - `proxy/config.py`
 - `proxy/ghcr.py`
 - `proxy/index.py`
-- `proxy/main.py` — Split from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399, which ships proxy/main.py as a single file. To re-sync, fetch that file and re-apply the split across config.py / ghcr.py / index.py / server.py.
+- `proxy/main.py`: Split from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399, which ships proxy/main.py as a single file. To re-sync, fetch that file and re-apply the split across config.py / ghcr.py / index.py / server.py.
 - `proxy/server.py`
 
 ## Workflows
 
-- `.github/workflows/auto-update.yml` — Update flake inputs
-- `.github/workflows/gc-cache.yml` — Garbage collect binary cache
-- `.github/workflows/pr-check.yml` — Validate PR
-- `.github/workflows/publish-cache.yml` — Publish binary cache
-- `.github/workflows/update-wiki.yml` — Update Wiki
+- `.github/workflows/auto-update.yml`: Update flake inputs
+- `.github/workflows/gc-cache.yml`: Garbage collect binary cache
+- `.github/workflows/pr-check.yml`: Validate PR
+- `.github/workflows/publish-cache.yml`: Publish binary cache
+- `.github/workflows/update-wiki.yml`: Update Wiki
 
 ## Local generation
 

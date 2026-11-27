@@ -6,18 +6,18 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 
 ## Contents
 
-- [audio](#audio) — 1 module
-- [boot](#boot) — 2 modules
-- [desktop](#desktop) — 1 module
-- [filesystem](#filesystem) — 2 modules
-- [fonts](#fonts) — 1 module
-- [locale](#locale) — 1 module
-- [networking](#networking) — 2 modules
-- [nix](#nix) — 1 module
-- [packages](#packages) — 15 modules
-- [stylix](#stylix) — 2 modules
-- [users](#users) — 2 modules
-- [Core](#core) — 7 modules
+- [audio](#audio): 1 module
+- [boot](#boot): 2 modules
+- [desktop](#desktop): 1 module
+- [filesystem](#filesystem): 2 modules
+- [fonts](#fonts): 1 module
+- [locale](#locale): 1 module
+- [networking](#networking): 2 modules
+- [nix](#nix): 1 module
+- [packages](#packages): 15 modules
+- [stylix](#stylix): 2 modules
+- [users](#users): 2 modules
+- [Core](#core): 7 modules
 
 ## audio
 
@@ -111,7 +111,7 @@ Fonts: packages only; default font families are owned by Stylix (user module).
 
 ### `modules/system/locale/default.nix`
 
-Locale and keyboard layout — Portuguese (Portugal) with English system locale.
+English default locale with Portuguese regional settings and a Portuguese keyboard layout.
 
 | Option | Description |
 |---|---|
@@ -368,7 +368,7 @@ LUKS and TPM2 are per-host choices. Each host sets them in its own configuration
 
 Gaze facial authentication: sudo + GDM face login, TPM keyring unlock.
 
-Cameras are set in configuration.nix (systemSettings.gaze.camera.*). gaze only accepts "primary", /dev/videoN or usb:VID:PID — /dev/v4l symlinks are refused for privileged capture. Both spectra share the same device here:
+Cameras are set in configuration.nix (systemSettings.gaze.camera.*). gaze accepts "primary", /dev/videoN or usb:VID:PID. It refuses /dev/v4l symlinks for privileged capture. Here both cameras share one USB device:
 
 `usb:174f:11b3 -> rgb: /dev/video0 (color), ir: /dev/video2 (mono 8-bit)`
 
