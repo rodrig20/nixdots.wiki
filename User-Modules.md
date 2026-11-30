@@ -52,7 +52,7 @@ OpenCode AI coding agent.
 | `userSettings.programs.opencode.enable` | OpenCode AI coding agent. |
 | `userSettings.programs.opencode.extraPackages` | Additional packages appended to the default CLI deps exposed to OpenCode. |
 | `userSettings.programs.opencode.iHaveAdhdAlwaysOn` | Inject the i-have-adhd ruleset on every turn via ~/.config/opencode/.i-have-adhd-always (requires the upstream plugin). Per-session opt-out still works with "stop adhd mode" / "normal mode". Set to false and rebuild to disable permanently. |
-| `userSettings.programs.opencode.openrouterApiKey` | OpenRouter API key. Falls back to agenix secret secrets/openrouter-api-key.age if set. |
+| `userSettings.programs.opencode.openrouterApiKeyFile` | Absolute path to a file containing the OpenRouter API key. OpenCode reads this file at runtime via `{file:...}` substitution, so the key itself is never written to the Home Manager config (and never ends up in the Nix store / published cache). Defaults to the stable symlink created by agenix for `secrets/openrouter-api-key.age`. |
 | `userSettings.programs.opencode.settings` | Extra settings merged over the recommended opencode defaults (opencode.json). |
 | `userSettings.programs.opencode.skills` | Extra skills merged over the defaults (i-have-adhd, frontend-design). Accepts inline SKILL.md content or a path to a skill file/directory. |
 | `userSettings.programs.opencode.tui` | Legacy TUI config (tui.json). Unused by OpenCode >= 2; attention lives in cli. |
