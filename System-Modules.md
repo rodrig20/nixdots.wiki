@@ -341,12 +341,14 @@ Wires Home Manager to the system user.
 
 ### `modules/system/agenix.nix`
 
-Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the two system-level password hashes consumed by sysusers.
+Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the per-host password hashes consumed by sysusers.
 
 | Option | Description |
 |---|---|
 | `systemSettings.agenix.enable` | agenix (decrypt .age secrets via HM at login) |
 | `systemSettings.agenix.identityPath` | SSH private key used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
+| `systemSettings.agenix.rootPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the root password hash. Defaults to `<host>-root-password`; the file is read from `secrets/<name>.age`. |
+| `systemSettings.agenix.userPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the user's password hash. Defaults to `<host>-<user>-password`. |
 
 ### `modules/system/configuration.nix`
 

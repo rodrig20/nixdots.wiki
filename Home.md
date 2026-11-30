@@ -53,7 +53,8 @@ Encrypted with [agenix](https://github.com/ryantm/agenix). Only the file names a
 ## Deploy
 
 ```bash
-sudo nixos-rebuild switch --flake .#nixyo
+sudo nixos-rebuild switch --flake .#<host>
+# pick <host> from the Hosts table above (or: nix flake show)
 # or, with systemSettings.nh enabled and flake set in the host config:
 sudo nh os switch
 ```
