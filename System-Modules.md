@@ -128,15 +128,15 @@ Networking and SSH agent.
 | `systemSettings.networking.enable` | networking (NetworkManager + SSH agent) |
 | `systemSettings.networking.hostName` | Network hostname for this machine |
 
-### `modules/system/networking/warp.nix`
+### `modules/system/networking/proton-vpn.nix`
 
-Cloudflare WARP: warp-svc daemon + warp-cli.
+Proton VPN CLI: official `protonvpn` client used by the NoctaProton VPN plugin.
 
 | Option | Description |
 |---|---|
-| `systemSettings.networking.warp.enable` | Cloudflare WARP client (warp-svc + warp-cli) |
+| `systemSettings.networking.protonVpn.enable` | Proton VPN CLI (protonvpn) |
 
-**Enables:** `services.cloudflare-warp`
+**Packages:** `proton-vpn-cli`
 
 ## nix
 

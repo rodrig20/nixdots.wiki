@@ -6,7 +6,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 
 ## Contents
 
-- [packages](#packages): 37 modules
+- [packages](#packages): 36 modules
 - [shell](#shell): 1 module
 - [stylix](#stylix): 1 module
 - [xdg](#xdg): 1 module
@@ -241,11 +241,12 @@ Noctalia v5 desktop shell.
 | Option | Description |
 |---|---|
 | `userSettings.programs.noctalia.enable` | Noctalia v5 desktop shell |
+| `userSettings.programs.noctalia.plugins.caffeinatePlus.enable` | Caffeinate Plus plugin (timed caffeine sessions with a bar countdown). |
 | `userSettings.programs.noctalia.plugins.colorPicker.enable` | Color picker plugin. |
-| `userSettings.programs.noctalia.plugins.mirror.enable` | wl-screen-mirror plugin (output mirroring widget). |
+| `userSettings.programs.noctalia.plugins.ideapadConservation.enable` | IdeaPad Conservation Mode plugin (control Lenovo battery conservation mode from the Control Center). |
 | `userSettings.programs.noctalia.plugins.ocr.enable` | OCR plugin (grab text from the screen). |
+| `userSettings.programs.noctalia.plugins.protonVpn.enable` | NoctaProton VPN plugin (controls Proton VPN from the bar). |
 | `userSettings.programs.noctalia.plugins.regionRecorder.enable` | Region screen recorder plugin. |
-| `userSettings.programs.noctalia.plugins.warp.enable` | Cloudflare Warp plugin (needs the warp-svc service and a registered client). |
 
 ### `modules/user/packages/noctalia/session.nix`
 
@@ -354,16 +355,6 @@ VSCode (FHS build) GUI editor.
 | `userSettings.programs.vscode.enable` | VSCode GUI editor |
 
 **Packages:** `vscode-fhs`
-
-### `modules/user/packages/wl-mirror.nix`
-
-wl-mirror, scales one output onto another (aspect ratio preserved).
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.wl-mirror.enable` | wl-mirror (scaled output mirroring) |
-
-**Packages:** `wl-mirror`
 
 ### `modules/user/packages/wl-screenrec.nix`
 

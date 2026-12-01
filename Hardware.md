@@ -37,7 +37,7 @@ Intel integrated GPU: VA-API, OpenCL, kernel driver.
 
 ### `modules/system/hardware/lenovo-conservation-mode.nix`
 
-Lenovo battery conservation mode: stops charging below 100%.
+Lenovo battery conservation mode: stops charging below 100%, with unprivileged control for the Noctalia IdeaPad Conservation Mode plugin.
 
 | Option | Description |
 |---|---|
