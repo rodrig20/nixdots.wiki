@@ -242,6 +242,7 @@ Noctalia v5 desktop shell.
 |---|---|
 | `userSettings.programs.noctalia.enable` | Noctalia v5 desktop shell |
 | `userSettings.programs.noctalia.plugins.caffeinatePlus.enable` | Caffeinate Plus plugin (timed caffeine sessions with a bar countdown). |
+| `userSettings.programs.noctalia.plugins.caffeinatePlus.scrollStepMinutes` | Minutes added/removed per scroll step on the Caffeinate Plus bar widget. |
 | `userSettings.programs.noctalia.plugins.colorPicker.enable` | Color picker plugin. |
 | `userSettings.programs.noctalia.plugins.ideapadConservation.enable` | IdeaPad Conservation Mode plugin (control Lenovo battery conservation mode from the Control Center). |
 | `userSettings.programs.noctalia.plugins.ocr.enable` | OCR plugin (grab text from the screen). |
