@@ -55,7 +55,6 @@ OpenCode AI coding agent.
 | `userSettings.programs.opencode.openrouterApiKeyFile` | Absolute path to a file containing the OpenRouter API key. OpenCode reads this file at runtime via `{file:...}` substitution, so the key itself is never written to the Home Manager config (and never ends up in the Nix store / published cache). Defaults to the stable symlink created by agenix for `secrets/openrouter-api-key.age`. |
 | `userSettings.programs.opencode.settings` | Extra settings merged over the recommended opencode defaults (opencode.json). |
 | `userSettings.programs.opencode.skills` | Extra skills merged over the defaults (i-have-adhd, frontend-design). Accepts inline SKILL.md content or a path to a skill file/directory. |
-| `userSettings.programs.opencode.tui` | Legacy TUI config (tui.json). Unused by OpenCode >= 2; attention lives in cli. |
 | `userSettings.programs.opencode.useOllama` | Ollama (local) provider for OpenCode |
 
 **Packages:** `git`
