@@ -24,7 +24,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 |---|---|---|
 | `agenix` | github:ryantm/agenix | nixpkgs |
 | `anthropics-skills` | github:anthropics/skills | none |
-| `antigravity-nix` | github:jacopone/antigravity-nix/v2.35.2-4585983447007232 | nixpkgs |
+| `antigravity-nix` | github:jacopone/antigravity-nix/v2.39.0-6460267027103744 | nixpkgs |
 | `disko` | github:nix-community/disko | nixpkgs |
 | `gaze` | github:GunduLabs/gaze/v0.6.1 | nixpkgs |
 | `home-manager` | github:nix-community/home-manager | nixpkgs |
@@ -35,7 +35,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 | `nix-index-database` | github:nix-community/nix-index-database | nixpkgs |
 | `nixcache-oci` | github:cmspam/nixcache-oci/838bed6046ff2f0428b49485ebd07269cd0fc399 | nixpkgs |
 | `nixpkgs` | github:NixOS/nixpkgs/nixos-unstable | none |
-| `stylix` | github:danth/stylix | nixpkgs |
+| `stylix` | github:nix-community/stylix | nixpkgs |
 | `tinted-schemes` | github:tinted-theming/schemes | none |
 | `zen-browser` | github:0xc000022070/zen-browser-flake | nixpkgs |
 
