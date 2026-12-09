@@ -225,13 +225,13 @@ GNOME Nautilus file manager.
 
 ### `modules/user/packages/neovim.nix`
 
-Neovim: telescope + treesitter + LSP (nil, lua), Stylix themed.
+Neovim: telescope + treesitter + LSP (nil, lua), neo-tree, nvim-cmp, Stylix themed.
 
 | Option | Description |
 |---|---|
 | `userSettings.programs.neovim.enable` | neovim editor |
 
-**Packages:** `alejandra`, `fd`, `lua-language-server`, `nil`, `nvim-lspconfig`, `plenary-nvim`, `telescope-nvim`
+**Packages:** `alejandra`, `bash-language-server`, `cmp-buffer`, `cmp-nvim-lsp`, `cmp-path`, `cmp_luasnip`, `fd`, `lua-language-server`, `luasnip`, `neo-tree-nvim`, `nil`, `nvim-cmp` … (+9)
 
 ### `modules/user/packages/noctalia/default.nix`
 

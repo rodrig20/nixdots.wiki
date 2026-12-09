@@ -1,12 +1,12 @@
 # Hardware
 
-_Generated from `modules/system/hardware/` and `hosts/*/hardware/`. Do not edit manually._
+_Generated from `modules/system/hardware/` and `hosts/*/hardware.nix`. Do not edit manually._
 
 ## Host profiles
 
 | Host | Profile | CPU | GPU |
 |---|---|---|---|
-| `nixyo` | `nixyo.nix` | intel | igpu_intel |
+| `nixyo` | `hardware.nix` | intel | igpu_intel |
 
 ## Modules
 
