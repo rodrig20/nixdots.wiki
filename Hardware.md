@@ -25,7 +25,7 @@ Hardware abstraction with vendor-specific CPU/GPU config.
 | `hardware.pc` | Hardware vendor knobs for this PC |
 | `systemSettings.hardware.enable` | hardware configuration |
 
-**Enables:** `services.fstrim`, `services.fwupd`, `services.power-profiles-daemon`, `services.udisks2`, `services.upower`
+**Enables:** `services.fstrim`, `services.fwupd`, `services.power-profiles-daemon`, `services.smartd`, `services.udisks2`, `services.upower`
 
 **Packages:** `libGL`, `libx11`, `libxcursor`, `libxi`, `libxinerama`, `libxrandr`, `libxxf86vm`
 

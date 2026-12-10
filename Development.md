@@ -38,6 +38,7 @@ _Generated from `templates/`, `lib/`, `proxy/` and `.github/workflows/`. Do not 
 - `.github/workflows/auto-update.yml`: Update flake inputs
 - `.github/workflows/gc-cache.yml`: Garbage collect binary cache
 - `.github/workflows/pr-check.yml`: Validate PR
+- `.github/workflows/prune-todo.yml`: Prune TODO
 - `.github/workflows/publish-cache.yml`: Publish binary cache
 - `.github/workflows/update-wiki.yml`: Update Wiki
 
