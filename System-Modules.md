@@ -59,9 +59,17 @@ One-time setup (keys are NOT created by Nix; they must exist before switch):
 
 Backup /var/lib/sbctl somewhere safe. Recovery if it breaks: BIOS -> Secure Boot -> Disabled.
 
+Measured boot (optional, requires TPM2 + LUKS): enable `systemSettings.boot.secureboot.measuredBoot.enable`. After the first boot with Secure Boot active, enroll the TPM2 LUKS key against the pcrlock policy:
+
+`sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto \`
+
+(add --tpm2-with-pin=true on attended machines.)
+
 | Option | Description |
 |---|---|
 | `systemSettings.boot.secureboot.enable` | UEFI Secure Boot via Lanzaboote |
+| `systemSettings.boot.secureboot.measuredBoot.enable` | measured boot via Lanzaboote + systemd-pcrlock (requires TPM2/LUKS and Secure Boot) |
+| `systemSettings.boot.secureboot.measuredBoot.pcrs` | PCRs to lock via systemd-pcrlock (see Lanzaboote measured-boot docs). |
 
 **Packages:** `sbctl`
 
