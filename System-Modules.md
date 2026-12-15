@@ -17,7 +17,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [packages](#packages): 15 modules
 - [stylix](#stylix): 2 modules
 - [users](#users): 2 modules
-- [Core](#core): 7 modules
+- [Core](#core): 8 modules
 
 ## audio
 
@@ -411,6 +411,16 @@ This module provides those options, the initrd wipe service and the base system 
 | `systemSettings.impermanence.persistentStoragePath` | Persistent storage mount point impermanence modules link their state into |
 
 **Packages:** `btrfs-progs`, `coreutils`, `findutils`, `util-linux`
+
+### `modules/system/install.nix`
+
+Optional install helper exposed as a runnable app/script in the flake. It does NOT auto-run; it packages the repo's manual install flow into a single command with the required tools in PATH.
+
+| Option | Description |
+|---|---|
+| `systemSettings.installTools.enable` | install helper tools (disko, sbctl, cryptsetup) in system PATH |
+
+**Packages:** `cryptsetup`, `disko`, `gawk`, `jq`, `sbctl`
 
 ### `modules/system/keyring.nix`
 
