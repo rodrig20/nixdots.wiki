@@ -21,7 +21,7 @@ _Generated from `templates/`, `lib/`, `proxy/` and `.github/workflows/`. Do not 
 - `lib/cache/paths.sh`: Discover and build flake outputs, then keep only locally-built (unsigned) paths.
 - `lib/cache/pipeline.sh`: Orchestrate the cache steps in order and write the GitHub Actions summary.
 - `lib/cache/substituter.sh`: Run proxy/main.py on the CI runner so previous uploads are reused, not rebuilt.
-- `lib/cache-builder.sh`: Build, filter and upload a Nix binary cache to GHCR (OCI). Entry point only: shared defaults and info/err, then sources lib/cache/*.sh (one file per responsibility; the map lives in the README). Derived from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399 and split into files locally, so re-syncing means re-applying that split by hand. Design: each locally-built NAR becomes an OCI blob, each store path a tagged manifest, and a "cache-index" tag maps store hashes to those manifests. Upstream-available paths are never uploaded.
+- `lib/cache-builder.sh`: Build, filter and upload a Nix binary cache to GHCR (OCI). Entry point only: shared defaults and info/err, then sources lib/cache/*.sh (one file per responsibility, the map lives in the README). Derived from cmspam/nixcache-oci @ 838bed6046ff2f0428b49485ebd07269cd0fc399 and split into files locally, so re-syncing means re-applying that split by hand. Design: each locally-built NAR becomes an OCI blob, each store path a tagged manifest, and a "cache-index" tag maps store hashes to those manifests. Upstream-available paths are never uploaded.
 - `lib/import-dir.nix`: Recursively import modules under a directory, excluding `default.nix`.
 - `lib/stylix-theme.nix`: Shared Stylix palette (scheme + polarity + accent) for system, user and root.
 

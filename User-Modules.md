@@ -294,7 +294,7 @@ Rclone: declarative remotes + auto-mounts with agenix-managed credentials.
 
 ### `modules/user/packages/rclone/options.nix`
 
-Options for userSettings.programs.rclone. enable/mountPoint are set in the host configuration.nix; config/secrets live in catalog.nix; default.nix consumes both.
+Options for userSettings.programs.rclone. enable/mountPoint are set in the host configuration.nix, config/secrets live in catalog.nix, default.nix consumes both.
 
 | Option | Description |
 |---|---|

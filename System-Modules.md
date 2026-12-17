@@ -35,7 +35,7 @@ PipeWire audio stack.
 
 ### `modules/system/boot/default.nix`
 
-Boot loader (systemd-boot unless Lanzaboote/Secure Boot replaces it); the kernel is chosen per host.
+Boot loader (systemd-boot unless Lanzaboote/Secure Boot replaces it), the kernel is chosen per host.
 
 | Option | Description |
 |---|---|
@@ -48,7 +48,7 @@ Boot loader (systemd-boot unless Lanzaboote/Secure Boot replaces it); the kernel
 
 UEFI Secure Boot via Lanzaboote (requires systemSettings.boot.enable).
 
-One-time setup (keys are NOT created by Nix; they must exist before switch):
+One-time setup (keys are NOT created by Nix, they must exist before switch):
 
 1. BIOS -> Secure Boot -> Clear keys / Setup Mode
 2. sudo sbctl create-keys
@@ -99,7 +99,7 @@ Btrfs mount options: compression and atime behaviour.
 
 ### `modules/system/filesystem/fuse.nix`
 
-Allows --allow-other on FUSE mounts (writes user_allow_other to /etc/fuse.conf); without it fusermount rejects the flag.
+Allows --allow-other on FUSE mounts (writes user_allow_other to /etc/fuse.conf), without it fusermount rejects the flag.
 
 | Option | Description |
 |---|---|
@@ -109,7 +109,7 @@ Allows --allow-other on FUSE mounts (writes user_allow_other to /etc/fuse.conf);
 
 ### `modules/system/fonts/default.nix`
 
-Fonts: packages only; default font families are owned by Stylix (user module).
+Fonts: packages only, default font families are owned by Stylix (user module).
 
 | Option | Description |
 |---|---|
@@ -366,7 +366,7 @@ Shared base configuration for all hosts.
 
 Gate for hosts whose disk layout is declared by disko. Shared modules use it to avoid re-declaring options (e.g. btrfs mount options) that disko owns.
 
-LUKS and TPM2 are per-host choices. Each host sets them in its own configuration.nix; the manual install reads the same options and forwards them to disko as --argstr luks / --argstr tpm2 (plus --argstr passwordFile).
+LUKS and TPM2 are per-host choices. Each host sets them in its own configuration.nix, the manual install reads the same options and forwards them to disko as --argstr luks / --argstr tpm2 (plus --argstr passwordFile).
 
 | Option | Description |
 |---|---|
@@ -422,7 +422,7 @@ This module provides those options, the initrd wipe service and the base system 
 
 ### `modules/system/install.nix`
 
-Optional install helper exposed as a runnable app/script in the flake. It does NOT auto-run; it packages the repo's manual install flow into a single command with the required tools in PATH.
+Optional install helper exposed as a runnable app/script in the flake. It does NOT auto-run, it packages the repo's manual install flow into a single command with the required tools in PATH.
 
 | Option | Description |
 |---|---|
@@ -442,7 +442,7 @@ System-level gnome-keyring: D-Bus activation + PAM unlock on login.
 
 ### `modules/system/nixcache.nix`
 
-Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Publishing happens in CI (publish-cache.yml); this module only runs the local proxy on localhost:37515, so rebuilds substitute our own paths instead of recompiling them. Signing: private half in the NIX_SIGNING_KEY secret, public half in flake.nix nixConfig (trusted by modules/system/nix, not repeated here).
+Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Publishing happens in CI (publish-cache.yml), this module only runs the local proxy on localhost:37515, so rebuilds substitute our own paths instead of recompiling them. Signing: private half in the NIX_SIGNING_KEY secret, public half in flake.nix nixConfig (trusted by modules/system/nix, not repeated here).
 
 | Option | Description |
 |---|---|
