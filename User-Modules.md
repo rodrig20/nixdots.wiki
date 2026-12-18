@@ -10,7 +10,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [shell](#shell): 1 module
 - [stylix](#stylix): 1 module
 - [xdg](#xdg): 1 module
-- [Core](#core): 3 modules
+- [Core](#core): 2 modules
 
 ## packages
 
@@ -233,7 +233,7 @@ Neovim: telescope + treesitter + LSP (nil, lua), neo-tree, nvim-cmp, Stylix them
 
 **Packages:** `alejandra`, `bash-language-server`, `cmp-buffer`, `cmp-nvim-lsp`, `cmp-path`, `cmp_luasnip`, `fd`, `lua-language-server`, `luasnip`, `neo-tree-nvim`, `nil`, `nvim-cmp` … (+9)
 
-### `modules/user/packages/noctalia/default.nix`
+### `modules/user/packages/noctalia/noctalia.nix`
 
 Noctalia v5 desktop shell.
 
@@ -286,12 +286,6 @@ Pavucontrol PulseAudio volume control.
 
 Catalogue of known remotes: type, client_id and .age files per remote. Defined in config (priority 100) so it merges equal-to-equal with remotes.* from configuration.nix (enable / mountPoint on top). New remote: add the block here + a line in agenix-rules.nix (repo root).
 
-### `modules/user/packages/rclone/default.nix`
-
-Rclone: declarative remotes + auto-mounts with agenix-managed credentials.
-
-**Packages:** `rclone`
-
 ### `modules/user/packages/rclone/options.nix`
 
 Options for userSettings.programs.rclone. enable/mountPoint are set in the host configuration.nix, config/secrets live in catalog.nix, default.nix consumes both.
@@ -302,9 +296,18 @@ Options for userSettings.programs.rclone. enable/mountPoint are set in the host 
 | `userSettings.programs.rclone.remotes` | Declarative rclone remotes. Known remotes ship pre-configured in the catalogue (catalog.nix); configuration.nix only enables each remote and picks its mountPoint. |
 | `userSettings.programs.rclone.remotes.config` | Non-secret remote config (type, scope, host, ...). Keys follow rclone naming: hyphens → underscores, lowercase. |
 | `userSettings.programs.rclone.remotes.enable` | this remote (disabled by default) |
+| `userSettings.programs.rclone.remotes.hardening.enable` | Apply conservative systemd hardening to rclone mount user services. Keeps FUSE mount/network/home access working while reducing kernel, privilege-escalation and writable filesystem surface. |
 | `userSettings.programs.rclone.remotes.mountOptions` | Extra rclone mount flags (Home Manager applies cache defaults). Set in configuration.nix only if the defaults are not enough. |
 | `userSettings.programs.rclone.remotes.mountPoint` | If set (and enable = true), auto-mount the root of this remote to this path via a systemd user service on login. null = remote only appears in rclone.conf (no auto-mount). |
 | `userSettings.programs.rclone.remotes.secrets` | Mapping of rclone config key → path to the encrypted .age file. Registered as agenix secret \<basename\> (see default.nix) and resolved to ${XDG_RUNTIME_DIR}/agenix/\<basename\>. |
+| `userSettings.programs.rclone.remotes.service.restartSec` | Seconds to wait before restarting a failed rclone mount user service (RestartSec). |
+| `userSettings.programs.rclone.remotes.service.timeoutStopSec` | Seconds before systemd force-stops a hanging rclone mount user service (TimeoutStopSec). |
+
+### `modules/user/packages/rclone/rclone.nix`
+
+Rclone: declarative remotes + auto-mounts with agenix-managed credentials.
+
+**Packages:** `rclone`
 
 ### `modules/user/packages/slurp.nix`
 
@@ -385,7 +388,7 @@ Zen Browser (Twilight channel).
 
 ## shell
 
-### `modules/user/shell/default.nix`
+### `modules/user/shell/shell.nix`
 
 Shell configuration: zsh + starship + eza + ripgrep + fzf.
 
@@ -397,7 +400,7 @@ Shell configuration: zsh + starship + eza + ripgrep + fzf.
 
 ## stylix
 
-### `modules/user/stylix/default.nix`
+### `modules/user/stylix/stylix.nix`
 
 Stylix user theming from a fixed base16 scheme (shared, see lib/stylix-theme.nix).
 
@@ -409,7 +412,7 @@ Stylix user theming from a fixed base16 scheme (shared, see lib/stylix-theme.nix
 
 ## xdg
 
-### `modules/user/xdg/default.nix`
+### `modules/user/xdg/xdg.nix`
 
 Default applications by MIME type.
 
@@ -418,10 +421,6 @@ Default applications by MIME type.
 | `userSettings.xdg.enable` | xdg default applications |
 
 ## Core
-
-### `modules/user/home.nix`
-
-Home Manager entry point for a user.
 
 ### `modules/user/settings.nix`
 

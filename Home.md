@@ -16,7 +16,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 
 | Host | Files | Enabled settings | Hardware profile |
 |---|---|---:|---|
-| `nixyo` | 3 | 71 | `hosts/nixyo/hardware.nix` |
+| `nixyo` | 3 | 72 | `hosts/nixyo/hardware.nix` |
 
 ## Flake inputs
 

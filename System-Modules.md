@@ -12,7 +12,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [filesystem](#filesystem): 2 modules
 - [fonts](#fonts): 1 module
 - [locale](#locale): 1 module
-- [networking](#networking): 2 modules
+- [networking](#networking): 3 modules
 - [nix](#nix): 1 module
 - [packages](#packages): 15 modules
 - [stylix](#stylix): 2 modules
@@ -21,7 +21,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 
 ## audio
 
-### `modules/system/audio/default.nix`
+### `modules/system/audio/audio.nix`
 
 PipeWire audio stack.
 
@@ -33,7 +33,7 @@ PipeWire audio stack.
 
 ## boot
 
-### `modules/system/boot/default.nix`
+### `modules/system/boot/boot.nix`
 
 Boot loader (systemd-boot unless Lanzaboote/Secure Boot replaces it), the kernel is chosen per host.
 
@@ -75,7 +75,7 @@ Measured boot (optional, requires TPM2 + LUKS): enable `systemSettings.boot.secu
 
 ## desktop
 
-### `modules/system/desktop/default.nix`
+### `modules/system/desktop/desktop.nix`
 
 Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
 
@@ -83,7 +83,7 @@ Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
 |---|---|
 | `systemSettings.desktop.enable` | desktop (Hyprland + GDM + portals) |
 
-**Enables:** `security.polkit`, `services.gvfs`, `services.xserver`
+**Enables:** `security.polkit`, `services.gvfs`
 
 **Packages:** `xdg-desktop-portal-gtk`
 
@@ -107,7 +107,7 @@ Allows --allow-other on FUSE mounts (writes user_allow_other to /etc/fuse.conf),
 
 ## fonts
 
-### `modules/system/fonts/default.nix`
+### `modules/system/fonts/fonts.nix`
 
 Fonts: packages only, default font families are owned by Stylix (user module).
 
@@ -117,7 +117,7 @@ Fonts: packages only, default font families are owned by Stylix (user module).
 
 ## locale
 
-### `modules/system/locale/default.nix`
+### `modules/system/locale/locale.nix`
 
 English default locale with Portuguese regional settings and a Portuguese keyboard layout.
 
@@ -127,13 +127,13 @@ English default locale with Portuguese regional settings and a Portuguese keyboa
 
 ## networking
 
-### `modules/system/networking/default.nix`
+### `modules/system/networking/networking.nix`
 
-Networking and SSH agent.
+Networking.
 
 | Option | Description |
 |---|---|
-| `systemSettings.networking.enable` | networking (NetworkManager + SSH agent) |
+| `systemSettings.networking.enable` | networking (NetworkManager) |
 | `systemSettings.networking.hostName` | Network hostname for this machine |
 
 ### `modules/system/networking/proton-vpn.nix`
@@ -146,9 +146,25 @@ Proton VPN CLI: official `protonvpn` client used by the NoctaProton VPN plugin.
 
 **Packages:** `proton-vpn-cli`
 
+### `modules/system/networking/ssh.nix`
+
+OpenSSH/SSH: optional client and/or server roles with hardened defaults.
+
+| Option | Description |
+|---|---|
+| `systemSettings.ssh.client.enable` | SSH client (outbound SSH access to other hosts) |
+| `systemSettings.ssh.client.startAgent` | Start ssh-agent for the user session. |
+| `systemSettings.ssh.server.allowUsers` | Users allowed to log in via SSH. Empty list disables the AllowUsers restriction. |
+| `systemSettings.ssh.server.enable` | OpenSSH server (inbound SSH access to this host) |
+| `systemSettings.ssh.server.extraSettings` | Extra settings merged into services.openssh.settings. |
+| `systemSettings.ssh.server.openFirewall` | Open the SSH port in the firewall. |
+| `systemSettings.ssh.server.passwordAuthentication` | Allow password authentication (prefer SSH keys). |
+| `systemSettings.ssh.server.permitRootLogin` | Whether root can log in over SSH. |
+| `systemSettings.ssh.server.port` | TCP port for the SSH server. |
+
 ## nix
 
-### `modules/system/nix/default.nix`
+### `modules/system/nix/nix.nix`
 
 Nix package manager settings: flakes, GC, store optimization.
 
@@ -310,7 +326,11 @@ Wget download utility.
 
 ## stylix
 
-### `modules/system/stylix/default.nix`
+### `modules/system/stylix/root.nix`
+
+Minimal Stylix profile for root (GTK/Qt) so sudo/polkit GUI apps match the user theme.
+
+### `modules/system/stylix/stylix.nix`
 
 Stylix system theming: GDM greeter + package overlays + root GUI apps.
 
@@ -320,13 +340,13 @@ Stylix system theming: GDM greeter + package overlays + root GUI apps.
 
 **Enables:** `programs.dconf`
 
-### `modules/system/stylix/root.nix`
-
-Minimal Stylix profile for root (GTK/Qt) so sudo/polkit GUI apps match the user theme.
-
 ## users
 
-### `modules/system/users/default.nix`
+### `modules/system/users/home-manager.nix`
+
+Wires Home Manager to the system user.
+
+### `modules/system/users/users.nix`
 
 User account setup.
 
@@ -340,10 +360,6 @@ User account setup.
 **Enables:** `programs.zsh`
 
 **Packages:** `zsh`
-
-### `modules/system/users/home-manager.nix`
-
-Wires Home Manager to the system user.
 
 ## Core
 
