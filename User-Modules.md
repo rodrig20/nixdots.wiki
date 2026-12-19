@@ -6,15 +6,25 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 
 ## Contents
 
-- [packages](#packages): 36 modules
-- [shell](#shell): 1 module
-- [stylix](#stylix): 1 module
-- [xdg](#xdg): 1 module
-- [Core](#core): 2 modules
+- [ai](#ai): 2 modules
+- [browser](#browser): 1 module
+- [cli](#cli): 4 modules
+- [communication](#communication): 1 module
+- [desktop](#desktop): 10 modules
+- [desktop/noctalia](#desktopnoctalia): 2 modules
+- [dev](#dev): 1 module
+- [editors](#editors): 3 modules
+- [files](#files): 3 modules
+- [files/rclone](#filesrclone): 3 modules
+- [media](#media): 3 modules
+- [office](#office): 1 module
+- [shell](#shell): 2 modules
+- [terminal](#terminal): 2 modules
+- [theme](#theme): 3 modules
 
-## packages
+## ai
 
-### `modules/user/packages/ai/antigravity-cli.nix`
+### `modules/user/ai/antigravity-cli.nix`
 
 Google Antigravity CLI coding agent.
 
@@ -39,7 +49,7 @@ Google Antigravity CLI coding agent.
 
 **Packages:** `antigravity-cli`, `git`
 
-### `modules/user/packages/ai/opencode.nix`
+### `modules/user/ai/opencode.nix`
 
 OpenCode AI coding agent.
 
@@ -59,17 +69,20 @@ OpenCode AI coding agent.
 
 **Packages:** `git`
 
-### `modules/user/packages/baobab.nix`
+## browser
 
-Baobab (GNOME) disk usage analyzer.
+### `modules/user/browser/zen-browser.nix`
+
+Zen Browser (Twilight channel).
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.baobab.enable` | Baobab disk usage analyzer |
+| `userSettings.programs.zen-browser.enable` | Zen Browser |
+| `userSettings.programs.zen-browser.uiScale` | Zen UI + web content scale via layout.css.devPixelsPerPx. |
 
-**Packages:** `baobab`
+## cli
 
-### `modules/user/packages/btop.nix`
+### `modules/user/cli/btop.nix`
 
 btop enabled via user settings (binary installed system-wide).
 
@@ -79,25 +92,7 @@ btop enabled via user settings (binary installed system-wide).
 
 **Enables:** `programs.btop`
 
-### `modules/user/packages/clipboard.nix`
-
-Clipboard: cliphist + wl-clip-persist + wl-clipboard.
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.clipboard.enable` | clipboard (cliphist + wl-clip-persist + wl-clipboard) |
-
-**Packages:** `cliphist`, `wl-clip-persist`, `wl-clipboard`
-
-### `modules/user/packages/direnv.nix`
-
-Direnv: loads per-project environments (e.g. nix develop) into the current shell.
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.direnv.enable` | Direnv: loads per-project environments (e.g. nix develop) into the current shell. |
-
-### `modules/user/packages/fastfetch.nix`
+### `modules/user/cli/fastfetch.nix`
 
 System info display, themed with the Stylix palette.
 
@@ -105,7 +100,7 @@ System info display, themed with the Stylix palette.
 |---|---|
 | `userSettings.programs.fastfetch.enable` | fastfetch: System info display, themed with the Stylix palette. |
 
-### `modules/user/packages/ffmpeg.nix`
+### `modules/user/cli/ffmpeg.nix`
 
 ffmpeg, multimedia processing CLI.
 
@@ -115,25 +110,41 @@ ffmpeg, multimedia processing CLI.
 
 **Packages:** `ffmpeg`
 
-### `modules/user/packages/ghostty.nix`
+### `modules/user/cli/tesseract.nix`
 
-Ghostty terminal emulator.
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.ghostty.enable` | Ghostty terminal |
-
-### `modules/user/packages/git.nix`
-
-Git, Delta and SSH configuration.
+tesseract, OCR engine CLI.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.git.email` | Git author email |
-| `userSettings.programs.git.enable` | git config |
-| `userSettings.programs.git.name` | Git author name |
+| `userSettings.programs.tesseract.enable` | tesseract OCR engine |
 
-### `modules/user/packages/grim.nix`
+**Packages:** `tesseract`
+
+## communication
+
+### `modules/user/communication/vesktop.nix`
+
+Vesktop, Discord client for Wayland (Vencord based).
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.vesktop.enable` | Vesktop (Discord) |
+
+**Enables:** `programs.vesktop`
+
+## desktop
+
+### `modules/user/desktop/clipboard.nix`
+
+Clipboard: cliphist + wl-clip-persist + wl-clipboard.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.clipboard.enable` | clipboard (cliphist + wl-clip-persist + wl-clipboard) |
+
+**Packages:** `cliphist`, `wl-clip-persist`, `wl-clipboard`
+
+### `modules/user/desktop/grim.nix`
 
 grim, screenshot utility for Wayland.
 
@@ -143,7 +154,7 @@ grim, screenshot utility for Wayland.
 
 **Packages:** `grim`
 
-### `modules/user/packages/hydra.nix`
+### `modules/user/desktop/hydra.nix`
 
 Hydra Launcher: game launcher with an embedded BitTorrent client (native + Proton games).
 
@@ -153,7 +164,7 @@ Hydra Launcher: game launcher with an embedded BitTorrent client (native + Proto
 
 **Packages:** `hydralauncher`
 
-### `modules/user/packages/hyprland.nix`
+### `modules/user/desktop/hyprland.nix`
 
 Hyprland compositor dotfiles.
 
@@ -163,7 +174,7 @@ Hyprland compositor dotfiles.
 
 **Packages:** `hyprland`, `xhost`
 
-### `modules/user/packages/hyprpicker.nix`
+### `modules/user/desktop/hyprpicker.nix`
 
 hyprpicker, screen colour picker.
 
@@ -173,7 +184,7 @@ hyprpicker, screen colour picker.
 
 **Packages:** `hyprpicker`
 
-### `modules/user/packages/keyring.nix`
+### `modules/user/desktop/keyring.nix`
 
 Keyring (gnome-keyring) + libnotify.
 
@@ -183,57 +194,47 @@ Keyring (gnome-keyring) + libnotify.
 
 **Packages:** `gnome-keyring`, `libnotify`
 
-### `modules/user/packages/loupe.nix`
+### `modules/user/desktop/nwg-displays.nix`
 
-Loupe (GNOME) image viewer.
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.loupe.enable` | Loupe image viewer |
-
-**Packages:** `loupe`
-
-### `modules/user/packages/micro.nix`
-
-Micro terminal text editor.
+nwg-displays, GUI output management (monitor layout).
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.micro.enable` | micro editor |
+| `userSettings.programs.nwg-displays.enable` | nwg-displays (monitor layout GUI) |
 
-**Packages:** `micro`
+**Packages:** `nwg-displays`
 
-### `modules/user/packages/mpv.nix`
+### `modules/user/desktop/slurp.nix`
 
-mpv video/audio player (Wayland + VA-API, uosc UI, MPRIS for Noctalia bar).
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.mpv.enable` | mpv media player |
-
-**Packages:** `mpris`, `playerctl`, `thumbfast`, `uosc`, `yt-dlp`
-
-### `modules/user/packages/nautilus.nix`
-
-GNOME Nautilus file manager.
+slurp, region selector for Wayland.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.nautilus.enable` | Nautilus file manager |
+| `userSettings.programs.slurp.enable` | slurp (Wayland region selector) |
 
-**Packages:** `nautilus`
+**Packages:** `slurp`
 
-### `modules/user/packages/neovim.nix`
+### `modules/user/desktop/wl-screenrec.nix`
 
-Neovim: telescope + treesitter + LSP (nil, lua), neo-tree, nvim-cmp, Stylix themed.
+wl-screenrec, high-performance Wayland screen recorder (screencopy, rootless).
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.neovim.enable` | neovim editor |
+| `userSettings.programs.wl-screenrec.enable` | wl-screenrec (Wayland screen recorder) |
 
-**Packages:** `alejandra`, `bash-language-server`, `cmp-buffer`, `cmp-nvim-lsp`, `cmp-path`, `cmp_luasnip`, `fd`, `lua-language-server`, `luasnip`, `neo-tree-nvim`, `nil`, `nvim-cmp` … (+9)
+**Packages:** `wl-screenrec`
 
-### `modules/user/packages/noctalia/noctalia.nix`
+### `modules/user/desktop/xdg.nix`
+
+Default applications by MIME type.
+
+| Option | Description |
+|---|---|
+| `userSettings.xdg.enable` | xdg default applications |
+
+## desktop/noctalia
+
+### `modules/user/desktop/noctalia/noctalia.nix`
 
 Noctalia v5 desktop shell.
 
@@ -248,45 +249,91 @@ Noctalia v5 desktop shell.
 | `userSettings.programs.noctalia.plugins.protonVpn.enable` | NoctaProton VPN plugin (controls Proton VPN from the bar). |
 | `userSettings.programs.noctalia.plugins.regionRecorder.enable` | Region screen recorder plugin. |
 
-### `modules/user/packages/noctalia/session.nix`
+### `modules/user/desktop/noctalia/session.nix`
 
 Session panel: the default actions plus Hibernate.
 
-### `modules/user/packages/nwg-displays.nix`
+## dev
 
-nwg-displays, GUI output management (monitor layout).
+### `modules/user/dev/git.nix`
 
-| Option | Description |
-|---|---|
-| `userSettings.programs.nwg-displays.enable` | nwg-displays (monitor layout GUI) |
-
-**Packages:** `nwg-displays`
-
-### `modules/user/packages/onlyoffice.nix`
-
-OnlyOffice editors (Onlyoffice Desktopeditors).
+Git, Delta and SSH configuration.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.onlyoffice.enable` | OnlyOffice editors |
+| `userSettings.programs.git.email` | Git author email |
+| `userSettings.programs.git.enable` | git config |
+| `userSettings.programs.git.name` | Git author name |
 
-**Packages:** `onlyoffice-desktopeditors`
+## editors
 
-### `modules/user/packages/pavucontrol.nix`
+### `modules/user/editors/micro.nix`
 
-Pavucontrol PulseAudio volume control.
+Micro terminal text editor.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.pavucontrol.enable` | pavucontrol volume mixer |
+| `userSettings.programs.micro.enable` | micro editor |
 
-**Packages:** `pavucontrol`
+**Packages:** `micro`
 
-### `modules/user/packages/rclone/catalog.nix`
+### `modules/user/editors/neovim.nix`
+
+Neovim: telescope + treesitter + LSP (nil, lua), neo-tree, nvim-cmp, Stylix themed.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.neovim.enable` | neovim editor |
+
+**Packages:** `alejandra`, `bash-language-server`, `cmp-buffer`, `cmp-nvim-lsp`, `cmp-path`, `cmp_luasnip`, `fd`, `lua-language-server`, `luasnip`, `neo-tree-nvim`, `nil`, `nvim-cmp` … (+9)
+
+### `modules/user/editors/vscode.nix`
+
+VSCode (FHS build) GUI editor.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.vscode.enable` | VSCode GUI editor |
+
+**Packages:** `vscode-fhs`
+
+## files
+
+### `modules/user/files/baobab.nix`
+
+Baobab (GNOME) disk usage analyzer.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.baobab.enable` | Baobab disk usage analyzer |
+
+**Packages:** `baobab`
+
+### `modules/user/files/nautilus.nix`
+
+GNOME Nautilus file manager.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.nautilus.enable` | Nautilus file manager |
+
+**Packages:** `nautilus`
+
+### `modules/user/files/yazi.nix`
+
+Yazi terminal file manager.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.yazi.enable` | yazi terminal file manager |
+
+## files/rclone
+
+### `modules/user/files/rclone/catalog.nix`
 
 Catalogue of known remotes: type, client_id and .age files per remote. Defined in config (priority 100) so it merges equal-to-equal with remotes.* from configuration.nix (enable / mountPoint on top). New remote: add the block here + a line in agenix-rules.nix (repo root).
 
-### `modules/user/packages/rclone/options.nix`
+### `modules/user/files/rclone/options.nix`
 
 Options for userSettings.programs.rclone. enable/mountPoint are set in the host configuration.nix, config/secrets live in catalog.nix, default.nix consumes both.
 
@@ -303,90 +350,65 @@ Options for userSettings.programs.rclone. enable/mountPoint are set in the host 
 | `userSettings.programs.rclone.remotes.service.restartSec` | Seconds to wait before restarting a failed rclone mount user service (RestartSec). |
 | `userSettings.programs.rclone.remotes.service.timeoutStopSec` | Seconds before systemd force-stops a hanging rclone mount user service (TimeoutStopSec). |
 
-### `modules/user/packages/rclone/rclone.nix`
+### `modules/user/files/rclone/rclone.nix`
 
 Rclone: declarative remotes + auto-mounts with agenix-managed credentials.
 
 **Packages:** `rclone`
 
-### `modules/user/packages/slurp.nix`
+## media
 
-slurp, region selector for Wayland.
+### `modules/user/media/loupe.nix`
 
-| Option | Description |
-|---|---|
-| `userSettings.programs.slurp.enable` | slurp (Wayland region selector) |
-
-**Packages:** `slurp`
-
-### `modules/user/packages/tesseract.nix`
-
-tesseract, OCR engine CLI.
+Loupe (GNOME) image viewer.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.tesseract.enable` | tesseract OCR engine |
+| `userSettings.programs.loupe.enable` | Loupe image viewer |
 
-**Packages:** `tesseract`
+**Packages:** `loupe`
 
-### `modules/user/packages/tmux.nix`
+### `modules/user/media/mpv.nix`
 
-Tmux: persistent terminal sessions (survive window close and SSH drops).
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.tmux.enable` | tmux (persistent terminal multiplexer) |
-
-**Packages:** `continuum`, `prefix-highlight`, `resurrect`, `sensible`, `tmux-which-key`, `yank`
-
-### `modules/user/packages/vesktop.nix`
-
-Vesktop, Discord client for Wayland (Vencord based).
+mpv video/audio player (Wayland + VA-API, uosc UI, MPRIS for Noctalia bar).
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.vesktop.enable` | Vesktop (Discord) |
+| `userSettings.programs.mpv.enable` | mpv media player |
 
-**Enables:** `programs.vesktop`
+**Packages:** `mpris`, `playerctl`, `thumbfast`, `uosc`, `yt-dlp`
 
-### `modules/user/packages/vscode.nix`
+### `modules/user/media/pavucontrol.nix`
 
-VSCode (FHS build) GUI editor.
-
-| Option | Description |
-|---|---|
-| `userSettings.programs.vscode.enable` | VSCode GUI editor |
-
-**Packages:** `vscode-fhs`
-
-### `modules/user/packages/wl-screenrec.nix`
-
-wl-screenrec, high-performance Wayland screen recorder (screencopy, rootless).
+Pavucontrol PulseAudio volume control.
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.wl-screenrec.enable` | wl-screenrec (Wayland screen recorder) |
+| `userSettings.programs.pavucontrol.enable` | pavucontrol volume mixer |
 
-**Packages:** `wl-screenrec`
+**Packages:** `pavucontrol`
 
-### `modules/user/packages/yazi.nix`
+## office
 
-Yazi terminal file manager.
+### `modules/user/office/onlyoffice.nix`
 
-| Option | Description |
-|---|---|
-| `userSettings.programs.yazi.enable` | yazi terminal file manager |
-
-### `modules/user/packages/zen-browser.nix`
-
-Zen Browser (Twilight channel).
+OnlyOffice editors (Onlyoffice Desktopeditors).
 
 | Option | Description |
 |---|---|
-| `userSettings.programs.zen-browser.enable` | Zen Browser |
-| `userSettings.programs.zen-browser.uiScale` | Zen UI + web content scale via layout.css.devPixelsPerPx. |
+| `userSettings.programs.onlyoffice.enable` | OnlyOffice editors |
+
+**Packages:** `onlyoffice-desktopeditors`
 
 ## shell
+
+### `modules/user/shell/direnv.nix`
+
+Direnv: loads per-project environments (e.g. nix develop) into the current shell.
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.direnv.enable` | Direnv: loads per-project environments (e.g. nix develop) into the current shell. |
 
 ### `modules/user/shell/shell.nix`
 
@@ -398,31 +420,29 @@ Shell configuration: zsh + starship + eza + ripgrep + fzf.
 
 **Enables:** `programs.ripgrep`
 
-## stylix
+## terminal
 
-### `modules/user/stylix/stylix.nix`
+### `modules/user/terminal/ghostty.nix`
 
-Stylix user theming from a fixed base16 scheme (shared, see lib/stylix-theme.nix).
-
-| Option | Description |
-|---|---|
-| `userSettings.stylix.enable` | Stylix theming (fixed palette) |
-
-**Packages:** `bibata-cursors`
-
-## xdg
-
-### `modules/user/xdg/xdg.nix`
-
-Default applications by MIME type.
+Ghostty terminal emulator.
 
 | Option | Description |
 |---|---|
-| `userSettings.xdg.enable` | xdg default applications |
+| `userSettings.programs.ghostty.enable` | Ghostty terminal |
 
-## Core
+### `modules/user/terminal/tmux.nix`
 
-### `modules/user/settings.nix`
+Tmux: persistent terminal sessions (survive window close and SSH drops).
+
+| Option | Description |
+|---|---|
+| `userSettings.programs.tmux.enable` | tmux (persistent terminal multiplexer) |
+
+**Packages:** `continuum`, `prefix-highlight`, `resurrect`, `sensible`, `tmux-which-key`, `yank`
+
+## theme
+
+### `modules/user/theme/settings.nix`
 
 Core user-module options shared across home-manager modules.
 
@@ -430,7 +450,17 @@ Core user-module options shared across home-manager modules.
 |---|---|
 | `userSettings.name` | Home-manager username |
 
-### `modules/user/wallpapers.nix`
+### `modules/user/theme/stylix.nix`
+
+Stylix user theming from a fixed base16 scheme (shared, see lib/nix/stylix-theme.nix).
+
+| Option | Description |
+|---|---|
+| `userSettings.stylix.enable` | Stylix theming (fixed palette) |
+
+**Packages:** `bibata-cursors`
+
+### `modules/user/theme/wallpapers.nix`
 
 Deploy repo-managed wallpapers into ~/Pictures/Wallpapers.
 

@@ -7,17 +7,21 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 ## Contents
 
 - [audio](#audio): 1 module
+- [base](#base): 2 modules
 - [boot](#boot): 2 modules
-- [desktop](#desktop): 1 module
+- [cli](#cli): 10 modules
+- [desktop](#desktop): 2 modules
 - [filesystem](#filesystem): 2 modules
 - [fonts](#fonts): 1 module
 - [locale](#locale): 1 module
 - [networking](#networking): 3 modules
-- [nix](#nix): 1 module
-- [packages](#packages): 15 modules
+- [nix](#nix): 3 modules
+- [security](#security): 2 modules
+- [services](#services): 2 modules
+- [storage](#storage): 2 modules
 - [stylix](#stylix): 2 modules
 - [users](#users): 2 modules
-- [Core](#core): 8 modules
+- [virtualisation](#virtualisation): 2 modules
 
 ## audio
 
@@ -30,6 +34,22 @@ PipeWire audio stack.
 | `systemSettings.audio.enable` | audio (PipeWire) |
 
 **Enables:** `security.rtkit`
+
+## base
+
+### `modules/system/base/configuration.nix`
+
+Shared base configuration for all hosts.
+
+### `modules/system/base/install.nix`
+
+Optional install helper exposed as a runnable app/script in the flake. It does NOT auto-run, it packages the repo's manual install flow into a single command with the required tools in PATH.
+
+| Option | Description |
+|---|---|
+| `systemSettings.installTools.enable` | install helper tools (disko, sbctl, cryptsetup) in system PATH |
+
+**Packages:** `cryptsetup`, `disko`, `gawk`, `jq`, `sbctl`
 
 ## boot
 
@@ -73,6 +93,108 @@ Measured boot (optional, requires TPM2 + LUKS): enable `systemSettings.boot.secu
 
 **Packages:** `sbctl`
 
+## cli
+
+### `modules/system/cli/btop.nix`
+
+btop: interactive system/process monitor.
+
+| Option | Description |
+|---|---|
+| `systemSettings.btop.enable` | btop (system monitor) |
+
+**Packages:** `btop`
+
+### `modules/system/cli/comma.nix`
+
+comma: run nixpkgs binaries without installing them (`, <cmd>`).
+
+| Option | Description |
+|---|---|
+| `systemSettings.comma.enable` | comma (run nixpkgs binaries without installing) |
+
+**Enables:** `programs.nix-index-database.comma`
+
+### `modules/system/cli/curl.nix`
+
+Curl HTTP client.
+
+| Option | Description |
+|---|---|
+| `systemSettings.curl.enable` | Curl HTTP client. |
+
+**Packages:** `curl`
+
+### `modules/system/cli/git.nix`
+
+Git available system-wide (recovery TTY, admin).
+
+| Option | Description |
+|---|---|
+| `systemSettings.git.enable` | git (system-wide) |
+
+**Packages:** `git`
+
+### `modules/system/cli/jq.nix`
+
+jq: JSON parsing/transformation command-line tool.
+
+| Option | Description |
+|---|---|
+| `systemSettings.jq.enable` | jq (JSON parsing) |
+
+**Packages:** `jq`
+
+### `modules/system/cli/pciutils.nix`
+
+Hardware diagnosis tools: lspci, lsusb.
+
+| Option | Description |
+|---|---|
+| `systemSettings.pciutils.enable` | pciutils + usbutils (lspci/lsusb) |
+
+**Packages:** `pciutils`, `usbutils`
+
+### `modules/system/cli/tldr.nix`
+
+tldr: simplified, community-driven man pages.
+
+| Option | Description |
+|---|---|
+| `systemSettings.tldr.enable` | tldr (simplified man pages) |
+
+**Packages:** `tldr`
+
+### `modules/system/cli/unzip.nix`
+
+Archive extraction and creation: unzip, zip.
+
+| Option | Description |
+|---|---|
+| `systemSettings.unzip.enable` | unzip + zip |
+
+**Packages:** `unzip`, `zip`
+
+### `modules/system/cli/vim.nix`
+
+Vim system editor.
+
+| Option | Description |
+|---|---|
+| `systemSettings.vim.enable` | Vim system editor. |
+
+**Packages:** `vim`
+
+### `modules/system/cli/wget.nix`
+
+Wget download utility.
+
+| Option | Description |
+|---|---|
+| `systemSettings.wget.enable` | Wget download utility. |
+
+**Packages:** `wget`
+
 ## desktop
 
 ### `modules/system/desktop/desktop.nix`
@@ -86,6 +208,14 @@ Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
 **Enables:** `security.polkit`, `services.gvfs`
 
 **Packages:** `xdg-desktop-portal-gtk`
+
+### `modules/system/desktop/gparted.nix`
+
+| Option | Description |
+|---|---|
+| `systemSettings.gparted.enable` | GParted (Polkit-based launcher) |
+
+**Packages:** `gparted`
 
 ## filesystem
 
@@ -164,75 +294,7 @@ OpenSSH/SSH: optional client and/or server roles with hardened defaults.
 
 ## nix
 
-### `modules/system/nix/nix.nix`
-
-Nix package manager settings: flakes, GC, store optimization.
-
-| Option | Description |
-|---|---|
-| `systemSettings.nix.enable` | nix settings (flakes, GC, store) |
-
-## packages
-
-### `modules/system/packages/btop.nix`
-
-btop: interactive system/process monitor.
-
-| Option | Description |
-|---|---|
-| `systemSettings.btop.enable` | btop (system monitor) |
-
-**Packages:** `btop`
-
-### `modules/system/packages/comma.nix`
-
-comma: run nixpkgs binaries without installing them (`, <cmd>`).
-
-| Option | Description |
-|---|---|
-| `systemSettings.comma.enable` | comma (run nixpkgs binaries without installing) |
-
-**Enables:** `programs.nix-index-database.comma`
-
-### `modules/system/packages/curl.nix`
-
-Curl HTTP client.
-
-| Option | Description |
-|---|---|
-| `systemSettings.curl.enable` | Curl HTTP client. |
-
-**Packages:** `curl`
-
-### `modules/system/packages/git.nix`
-
-Git available system-wide (recovery TTY, admin).
-
-| Option | Description |
-|---|---|
-| `systemSettings.git.enable` | git (system-wide) |
-
-**Packages:** `git`
-
-### `modules/system/packages/gparted.nix`
-
-| Option | Description |
-|---|---|
-| `systemSettings.gparted.enable` | GParted (Polkit-based launcher) |
-
-**Packages:** `gparted`
-
-### `modules/system/packages/jq.nix`
-
-jq: JSON parsing/transformation command-line tool.
-
-| Option | Description |
-|---|---|
-| `systemSettings.jq.enable` | jq (JSON parsing) |
-
-**Packages:** `jq`
-
-### `modules/system/packages/nh.nix`
+### `modules/system/nix/nh.nix`
 
 nh: Nix helper with pre-activation diffs and generation management.
 
@@ -242,7 +304,75 @@ nh: Nix helper with pre-activation diffs and generation management.
 | `systemSettings.nh.enable` | nh (Nix helper) |
 | `systemSettings.nh.flake` | Flake directory for NH_FLAKE (enables bare `nh os switch`). |
 
-### `modules/system/packages/ollama.nix`
+### `modules/system/nix/nix.nix`
+
+Nix package manager settings: flakes, GC, store optimization.
+
+| Option | Description |
+|---|---|
+| `systemSettings.nix.enable` | nix settings (flakes, GC, store) |
+
+### `modules/system/nix/nixcache.nix`
+
+Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Publishing happens in CI (publish-cache.yml), this module only runs the local proxy on localhost:37515, so rebuilds substitute our own paths instead of recompiling them. Signing: private half in the NIX_SIGNING_KEY secret, public half in flake.nix nixConfig (trusted by modules/system/nix, not repeated here).
+
+| Option | Description |
+|---|---|
+| `systemSettings.nixcache.enable` | nixcache-proxy (local substituter for the GHCR binary cache) |
+
+## security
+
+### `modules/system/security/agenix.nix`
+
+Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the per-host password hashes consumed by sysusers.
+
+| Option | Description |
+|---|---|
+| `systemSettings.agenix.enable` | agenix (decrypt .age secrets via HM at login) |
+| `systemSettings.agenix.identityPath` | SSH private key used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
+| `systemSettings.agenix.rootPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the root password hash. Defaults to `<host>-root-password`; the file is read from `secrets/<name>.age`. |
+| `systemSettings.agenix.userPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the user's password hash. Defaults to `<host>-<user>-password`. |
+
+### `modules/system/security/keyring.nix`
+
+System-level gnome-keyring: D-Bus activation + PAM unlock on login.
+
+| Option | Description |
+|---|---|
+| `systemSettings.keyring.enable` | gnome-keyring (system) |
+
+**Enables:** `services.gnome.gnome-keyring`
+
+## services
+
+### `modules/system/services/gaze.nix`
+
+Gaze facial authentication: sudo + GDM face login, TPM keyring unlock.
+
+Cameras are set in configuration.nix (systemSettings.gaze.camera.*). gaze accepts "primary", /dev/videoN or usb:VID:PID. It refuses /dev/v4l symlinks for privileged capture. Here both cameras share one USB device:
+
+`usb:174f:11b3 -> rgb: /dev/video0 (color), ir: /dev/video2 (mono 8-bit)`
+
+Set either to "" to use the other alone.
+
+One-time setup (faces/keyring are not created by Nix):
+
+1. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
+2. gaze enroll
+3. sudo gaze keyring
+
+Until enrolled, sudo and GDM fall back to the password.
+
+| Option | Description |
+|---|---|
+| `systemSettings.gaze.camera.ir` | IR camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
+| `systemSettings.gaze.camera.parallelCapture` | Parallel RGB + IR capture. |
+| `systemSettings.gaze.camera.rgb` | RGB camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
+| `systemSettings.gaze.enable` | Gaze face authentication (sudo + GDM login, TPM keyring unlock) |
+| `systemSettings.gaze.liveness.enabled` | Anti-spoofing checks. |
+| `systemSettings.gaze.security.level` | Security level; maximum requires both cameras to match. |
+
+### `modules/system/services/ollama.nix`
 
 Ollama local LLM server.
 
@@ -252,77 +382,38 @@ Ollama local LLM server.
 
 **Packages:** `ollama`, `ollama-vulkan`
 
-### `modules/system/packages/pciutils.nix`
+## storage
 
-Hardware diagnosis tools: lspci, lsusb.
+### `modules/system/storage/disko.nix`
 
-| Option | Description |
-|---|---|
-| `systemSettings.pciutils.enable` | pciutils + usbutils (lspci/lsusb) |
+Gate for hosts whose disk layout is declared by disko. Shared modules use it to avoid re-declaring options (e.g. btrfs mount options) that disko owns.
 
-**Packages:** `pciutils`, `usbutils`
-
-### `modules/system/packages/tldr.nix`
-
-tldr: simplified, community-driven man pages.
+LUKS and TPM2 are per-host choices. Each host sets them in its own configuration.nix, the manual install reads the same options and forwards them to disko as --argstr luks / --argstr tpm2 (plus --argstr passwordFile).
 
 | Option | Description |
 |---|---|
-| `systemSettings.tldr.enable` | tldr (simplified man pages) |
+| `systemSettings.disko.enable` | disko-managed disk layout (fileSystems/swapDevices from the host's disko.nix) |
+| `systemSettings.disko.luks.enable` | LUKS encryption of the btrfs partition that holds root/persistent/home/nix |
+| `systemSettings.disko.luks.tpm2` | TPM2 auto-unlock of the LUKS volume (requires luks.enable) |
 
-**Packages:** `tldr`
+### `modules/system/storage/impermanence.nix`
 
-### `modules/system/packages/unzip.nix`
+Impermanence with native btrfs roots: hosts/\<name\>/disko.nix declares the persistent subvolumes, and this module recreates the `root` subvolume on every boot. Everything not linked from /persistent is therefore ephemeral.
 
-Archive extraction and creation: unzip, zip.
+Persistence is distributed: every module owns its own state and declares it only when both it and impermanence are enabled, i.e.
 
-| Option | Description |
-|---|---|
-| `systemSettings.unzip.enable` | unzip + zip |
+`environment.persistence.${config.systemSettings.impermanence.persistentStoragePath}`
 
-**Packages:** `unzip`, `zip`
+`= lib.mkIf config.systemSettings.impermanence.enable { ... };`
 
-### `modules/system/packages/vim.nix`
-
-Vim system editor.
+This module provides those options, the initrd wipe service and the base system state every host needs regardless of which service modules are active.
 
 | Option | Description |
 |---|---|
-| `systemSettings.vim.enable` | Vim system editor. |
+| `systemSettings.impermanence.enable` | impermanence (ephemeral btrfs root, persistent data) |
+| `systemSettings.impermanence.persistentStoragePath` | Persistent storage mount point impermanence modules link their state into |
 
-**Packages:** `vim`
-
-### `modules/system/packages/virtualisation/libvirt.nix`
-
-Libvirt + QEMU/KVM with virt-manager GUI (imperative VMs in /var/lib/libvirt).
-
-| Option | Description |
-|---|---|
-| `systemSettings.virtualisation.libvirt.enable` | libvirt + QEMU/KVM + virt-manager (imperative VMs with GUI) |
-
-**Enables:** `programs.virt-manager`
-
-**Packages:** `qemu_kvm`, `virtiofsd`
-
-### `modules/system/packages/virtualisation/podman.nix`
-
-Podman: rootless containers with Docker compatibility.
-
-| Option | Description |
-|---|---|
-| `systemSettings.virtualisation.podman.enable` | podman rootless + docker compat |
-
-**Packages:** `buildah`, `podman-compose`, `skopeo`
-
-### `modules/system/packages/wget.nix`
-
-Wget download utility.
-
-| Option | Description |
-|---|---|
-| `systemSettings.wget.enable` | Wget download utility. |
-
-**Packages:** `wget`
+**Packages:** `btrfs-progs`, `coreutils`, `findutils`, `util-linux`
 
 ## stylix
 
@@ -361,108 +452,29 @@ User account setup.
 
 **Packages:** `zsh`
 
-## Core
+## virtualisation
 
-### `modules/system/agenix.nix`
+### `modules/system/virtualisation/libvirt.nix`
 
-Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the per-host password hashes consumed by sysusers.
-
-| Option | Description |
-|---|---|
-| `systemSettings.agenix.enable` | agenix (decrypt .age secrets via HM at login) |
-| `systemSettings.agenix.identityPath` | SSH private key used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
-| `systemSettings.agenix.rootPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the root password hash. Defaults to `<host>-root-password`; the file is read from `secrets/<name>.age`. |
-| `systemSettings.agenix.userPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the user's password hash. Defaults to `<host>-<user>-password`. |
-
-### `modules/system/configuration.nix`
-
-Shared base configuration for all hosts.
-
-### `modules/system/disko.nix`
-
-Gate for hosts whose disk layout is declared by disko. Shared modules use it to avoid re-declaring options (e.g. btrfs mount options) that disko owns.
-
-LUKS and TPM2 are per-host choices. Each host sets them in its own configuration.nix, the manual install reads the same options and forwards them to disko as --argstr luks / --argstr tpm2 (plus --argstr passwordFile).
+Libvirt + QEMU/KVM with virt-manager GUI (imperative VMs in /var/lib/libvirt).
 
 | Option | Description |
 |---|---|
-| `systemSettings.disko.enable` | disko-managed disk layout (fileSystems/swapDevices from the host's disko.nix) |
-| `systemSettings.disko.luks.enable` | LUKS encryption of the btrfs partition that holds root/persistent/home/nix |
-| `systemSettings.disko.luks.tpm2` | TPM2 auto-unlock of the LUKS volume (requires luks.enable) |
+| `systemSettings.virtualisation.libvirt.enable` | libvirt + QEMU/KVM + virt-manager (imperative VMs with GUI) |
 
-### `modules/system/gaze.nix`
+**Enables:** `programs.virt-manager`
 
-Gaze facial authentication: sudo + GDM face login, TPM keyring unlock.
+**Packages:** `qemu_kvm`, `virtiofsd`
 
-Cameras are set in configuration.nix (systemSettings.gaze.camera.*). gaze accepts "primary", /dev/videoN or usb:VID:PID. It refuses /dev/v4l symlinks for privileged capture. Here both cameras share one USB device:
+### `modules/system/virtualisation/podman.nix`
 
-`usb:174f:11b3 -> rgb: /dev/video0 (color), ir: /dev/video2 (mono 8-bit)`
-
-Set either to "" to use the other alone.
-
-One-time setup (faces/keyring are not created by Nix):
-
-1. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
-2. gaze enroll
-3. sudo gaze keyring
-
-Until enrolled, sudo and GDM fall back to the password.
+Podman: rootless containers with Docker compatibility.
 
 | Option | Description |
 |---|---|
-| `systemSettings.gaze.camera.ir` | IR camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
-| `systemSettings.gaze.camera.parallelCapture` | Parallel RGB + IR capture. |
-| `systemSettings.gaze.camera.rgb` | RGB camera (primary, /dev/videoN or usb:VID:PID); "" disables it. |
-| `systemSettings.gaze.enable` | Gaze face authentication (sudo + GDM login, TPM keyring unlock) |
-| `systemSettings.gaze.liveness.enabled` | Anti-spoofing checks. |
-| `systemSettings.gaze.security.level` | Security level; maximum requires both cameras to match. |
+| `systemSettings.virtualisation.podman.enable` | podman rootless + docker compat |
 
-### `modules/system/impermanence.nix`
-
-Impermanence with native btrfs roots: hosts/\<name\>/disko.nix declares the persistent subvolumes, and this module recreates the `root` subvolume on every boot. Everything not linked from /persistent is therefore ephemeral.
-
-Persistence is distributed: every module owns its own state and declares it only when both it and impermanence are enabled, i.e.
-
-`environment.persistence.${config.systemSettings.impermanence.persistentStoragePath}`
-
-`= lib.mkIf config.systemSettings.impermanence.enable { ... };`
-
-This module provides those options, the initrd wipe service and the base system state every host needs regardless of which service modules are active.
-
-| Option | Description |
-|---|---|
-| `systemSettings.impermanence.enable` | impermanence (ephemeral btrfs root, persistent data) |
-| `systemSettings.impermanence.persistentStoragePath` | Persistent storage mount point impermanence modules link their state into |
-
-**Packages:** `btrfs-progs`, `coreutils`, `findutils`, `util-linux`
-
-### `modules/system/install.nix`
-
-Optional install helper exposed as a runnable app/script in the flake. It does NOT auto-run, it packages the repo's manual install flow into a single command with the required tools in PATH.
-
-| Option | Description |
-|---|---|
-| `systemSettings.installTools.enable` | install helper tools (disko, sbctl, cryptsetup) in system PATH |
-
-**Packages:** `cryptsetup`, `disko`, `gawk`, `jq`, `sbctl`
-
-### `modules/system/keyring.nix`
-
-System-level gnome-keyring: D-Bus activation + PAM unlock on login.
-
-| Option | Description |
-|---|---|
-| `systemSettings.keyring.enable` | gnome-keyring (system) |
-
-**Enables:** `services.gnome.gnome-keyring`
-
-### `modules/system/nixcache.nix`
-
-Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Publishing happens in CI (publish-cache.yml), this module only runs the local proxy on localhost:37515, so rebuilds substitute our own paths instead of recompiling them. Signing: private half in the NIX_SIGNING_KEY secret, public half in flake.nix nixConfig (trusted by modules/system/nix, not repeated here).
-
-| Option | Description |
-|---|---|
-| `systemSettings.nixcache.enable` | nixcache-proxy (local substituter for the GHCR binary cache) |
+**Packages:** `buildah`, `podman-compose`, `skopeo`
 
 
 ---
