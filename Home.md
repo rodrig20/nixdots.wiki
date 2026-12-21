@@ -31,7 +31,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 | `i-have-adhd` | github:ayghri/i-have-adhd/v0.5.0 | none |
 | `impermanence` | github:nix-community/impermanence | nixpkgs |
 | `lanzaboote` | github:nix-community/lanzaboote/v1.2.0 | nixpkgs |
-| `nix-cachyos-kernel` | github:xddxdd/nix-cachyos-kernel/release | none |
+| `nix-cachyos-kernel` | github:xddxdd/nix-cachyos-kernel/release | nixpkgs |
 | `nix-index-database` | github:nix-community/nix-index-database | nixpkgs |
 | `nixcache-oci` | github:cmspam/nixcache-oci/838bed6046ff2f0428b49485ebd07269cd0fc399 | nixpkgs |
 | `nixpkgs` | github:NixOS/nixpkgs/nixos-unstable | none |
@@ -43,6 +43,7 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 
 Encrypted with [agenix](https://github.com/ryantm/agenix). Only the file names are listed here; contents are never copied into the wiki.
 
+- `gemini-api-key.age`
 - `nixyo-rodri-password.age`
 - `nixyo-root-password.age`
 - `openrouter-api-key.age`

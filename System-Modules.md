@@ -72,7 +72,7 @@ One-time setup (keys are NOT created by Nix, they must exist before switch):
 
 1. BIOS -> Secure Boot -> Clear keys / Setup Mode
 2. sudo sbctl create-keys
-3. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
+3. sudo nixos-rebuild switch --flake .#\<host\>
 4. sudo sbctl enroll-keys --microsoft
 5. sbctl verify
 6. BIOS -> Secure Boot -> Enabled (User mode)
@@ -325,12 +325,12 @@ Self-hosted binary cache: serves the NARs published to GHCR as a substituter. Pu
 
 ### `modules/system/security/agenix.nix`
 
-Agenix settings: SSH identity used to decrypt .age secrets via Home Manager, plus the per-host password hashes consumed by sysusers.
+Agenix settings: age identity used to decrypt .age secrets via Home Manager, plus the per-host password hashes consumed by sysusers.
 
 | Option | Description |
 |---|---|
 | `systemSettings.agenix.enable` | agenix (decrypt .age secrets via HM at login) |
-| `systemSettings.agenix.identityPath` | SSH private key used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
+| `systemSettings.agenix.identityPath` | age identity file used to decrypt .age files. The matching public key must be a recipient in agenix-rules.nix (repo root). |
 | `systemSettings.agenix.rootPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the root password hash. Defaults to `<host>-root-password`; the file is read from `secrets/<name>.age`. |
 | `systemSettings.agenix.userPasswordSecretName` | Name (without the `.age` suffix) of the secret holding the user's password hash. Defaults to `<host>-<user>-password`. |
 
@@ -358,7 +358,7 @@ Set either to "" to use the other alone.
 
 One-time setup (faces/keyring are not created by Nix):
 
-1. sudo nixos-rebuild switch --flake /home/rodri/nixdots#\<host\>
+1. sudo nixos-rebuild switch --flake .#\<host\>
 2. gaze enroll
 3. sudo gaze keyring
 

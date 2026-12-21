@@ -61,6 +61,7 @@ OpenCode AI coding agent.
 | `userSettings.programs.opencode.context` | Global context for OpenCode (AGENTS.md). Empty by default. |
 | `userSettings.programs.opencode.enable` | OpenCode AI coding agent. |
 | `userSettings.programs.opencode.extraPackages` | Additional packages appended to the default CLI deps exposed to OpenCode. |
+| `userSettings.programs.opencode.geminiApiKeyFile` | Absolute path to a file containing the Google Gemini API key. OpenCode reads this file at runtime via `{file:...}` substitution. Defaults to the symlink created by agenix for `secrets/gemini-api-key.age`. |
 | `userSettings.programs.opencode.iHaveAdhdAlwaysOn` | Inject the i-have-adhd ruleset on every turn via ~/.config/opencode/.i-have-adhd-always (requires the upstream plugin). Per-session opt-out still works with "stop adhd mode" / "normal mode". Set to false and rebuild to disable permanently. |
 | `userSettings.programs.opencode.openrouterApiKeyFile` | Absolute path to a file containing the OpenRouter API key. OpenCode reads this file at runtime via `{file:...}` substitution, so the key itself is never written to the Home Manager config (and never ends up in the Nix store / published cache). Defaults to the stable symlink created by agenix for `secrets/openrouter-api-key.age`. |
 | `userSettings.programs.opencode.settings` | Extra settings merged over the recommended opencode defaults (opencode.json). |
