@@ -287,6 +287,7 @@ OpenSSH/SSH: optional client and/or server roles with hardened defaults.
 | `systemSettings.ssh.server.allowUsers` | Users allowed to log in via SSH. Empty list disables the AllowUsers restriction. |
 | `systemSettings.ssh.server.enable` | OpenSSH server (inbound SSH access to this host) |
 | `systemSettings.ssh.server.extraSettings` | Extra settings merged into services.openssh.settings. |
+| `systemSettings.ssh.server.fail2ban.enable` | fail2ban protection for the SSH server |
 | `systemSettings.ssh.server.openFirewall` | Open the SSH port in the firewall. |
 | `systemSettings.ssh.server.passwordAuthentication` | Allow password authentication (prefer SSH keys). |
 | `systemSettings.ssh.server.permitRootLogin` | Whether root can log in over SSH. |
