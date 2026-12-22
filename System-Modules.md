@@ -14,7 +14,7 @@ Enable options are declared per module; set them under `systemSettings.<name>.en
 - [filesystem](#filesystem): 2 modules
 - [fonts](#fonts): 1 module
 - [locale](#locale): 1 module
-- [networking](#networking): 3 modules
+- [networking](#networking): 4 modules
 - [nix](#nix): 3 modules
 - [security](#security): 2 modules
 - [services](#services): 2 modules
@@ -204,10 +204,11 @@ Desktop environment: Hyprland (Wayland compositor) + GDM + portals.
 | Option | Description |
 |---|---|
 | `systemSettings.desktop.enable` | desktop (Hyprland + GDM + portals) |
+| `systemSettings.desktop.thumbnails.enable` | Thumbnail generation and quick previews for file managers (Nautilus). |
 
 **Enables:** `security.polkit`, `services.gvfs`
 
-**Packages:** `xdg-desktop-portal-gtk`
+**Packages:** `ffmpegthumbnailer`, `xdg-desktop-portal-gtk`
 
 ### `modules/system/desktop/gparted.nix`
 
@@ -256,6 +257,28 @@ English default locale with Portuguese regional settings and a Portuguese keyboa
 | `systemSettings.locale.enable` | PT/EN locale |
 
 ## networking
+
+### `modules/system/networking/dns.nix`
+
+Declarative DNS via systemd-resolved, with the provider chosen per host.
+
+systemd-resolved becomes the system stub resolver (/etc/resolv.conf -> 127.0.0.53), NetworkManager is told to hand link DNS to it, and resolvconf is disabled automatically by nixpkgs. No state needs to be persisted for impermanence.
+
+Providers with a known DoT hostname are configured as `IP#hostname` so DNSOverTLS=opportunistic validates the certificate (systemd-resolved syntax). Link-specific DNS (VPN, DHCP) still takes precedence over these global servers, which keeps split-DNS working with Proton VPN.
+
+| Option | Description |
+|---|---|
+| `systemSettings.networking.dns.cache` | Enable systemd-resolved's in-memory DNS cache. |
+| `systemSettings.networking.dns.dnsOverTls` | DNSOverTLS mode. `opportunistic` uses TLS for servers that support it (including `IP#hostname` entries) while keeping plain DNS working for local/VPN resolvers. `yes` requires TLS on every query. |
+| `systemSettings.networking.dns.dnssec` | DNSSEC validation mode. |
+| `systemSettings.networking.dns.enable` | declarative DNS (systemd-resolved) |
+| `systemSettings.networking.dns.fallbackServers` | FallbackDNS servers. Empty disables systemd-resolved's built-in fallback (Google), so traffic never leaks to an unchosen provider. |
+| `systemSettings.networking.dns.llmnr` | Link-Local Multicast Name Resolution. |
+| `systemSettings.networking.dns.multicastDns` | mDNS via systemd-resolved (for local .local names). |
+| `systemSettings.networking.dns.nextdnsProfile` | NextDNS profile ID; required when provider = "nextdns". |
+| `systemSettings.networking.dns.provider` | Recursive DNS provider. `system` uses only DNS given by NetworkManager (DHCP/VPN) with no global servers; `custom` requires `servers`. |
+| `systemSettings.networking.dns.searchDomains` | Search domains for unqualified hostnames (Domains). |
+| `systemSettings.networking.dns.servers` | Override the provider's DNS servers. Entries accept systemd-resolved's `IP#hostname` DoT syntax as well as plain IPs. |
 
 ### `modules/system/networking/networking.nix`
 
@@ -307,11 +330,15 @@ nh: Nix helper with pre-activation diffs and generation management.
 
 ### `modules/system/nix/nix.nix`
 
-Nix package manager settings: flakes, GC, store optimization.
+Nix package manager settings: flakes, GC, store optimization, daemon access and download robustness. Defaults keep the primary user's convenience while restricting daemon access to wheel; hosts opt into extra trust or larger buffers only when they need to.
 
 | Option | Description |
 |---|---|
+| `systemSettings.nix.allowedUsers` | Users allowed to connect to the Nix daemon. Prefix groups with `@`. Defaults to `[ "@wheel" ]`, matching the primary user created by systemSettings.users (which is in `wheel` by default), so `nix`, `nh`, `direnv` and `comma` keep working without giving every local/service account daemon access. Root is always allowed via trusted-users. Non-wheel accounts that need Nix must be added here or to `wheel`. |
+| `systemSettings.nix.downloadBufferSize` | Size of Nix's internal curl download buffer (supports K/M/G/T suffixes). Raise it if downloads stall on slow/high-latency links or through the local cache proxy. Default `"1M"` matches Nix's built-in 1 MiB default. |
 | `systemSettings.nix.enable` | nix settings (flakes, GC, store) |
+| `systemSettings.nix.extraTrustedUsers` | Extra users/groups with trusted daemon access, appended to NixOS's `[ "root" ]` (they can specify extra substituters, import unsigned store paths and bypass access checks). Prefix groups with `@`; adding `@wheel` is effectively equivalent to giving those users root access to the store, so only do it on hosts whose accounts already have sudo/wheel rights. |
+| `systemSettings.nix.warnDirty` | Warn when evaluating a dirty Git/Mercurial checkout as a flake. Matches Nix's default; set to false to silence warnings while testing from an uncommitted worktree. |
 
 ### `modules/system/nix/nixcache.nix`
 

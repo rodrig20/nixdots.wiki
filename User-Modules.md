@@ -227,11 +227,11 @@ wl-screenrec, high-performance Wayland screen recorder (screencopy, rootless).
 
 ### `modules/user/desktop/xdg.nix`
 
-Default applications by MIME type.
+Default applications by MIME type and XDG user directories.
 
 | Option | Description |
 |---|---|
-| `userSettings.xdg.enable` | xdg default applications |
+| `userSettings.xdg.enable` | xdg default applications and user dirs |
 
 ## desktop/noctalia
 
