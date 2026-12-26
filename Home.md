@@ -24,9 +24,9 @@ The repository `README.md` is only a quickstart. The long-form guide is maintain
 |---|---|---|
 | `agenix` | github:ryantm/agenix | nixpkgs |
 | `anthropics-skills` | github:anthropics/skills | none |
-| `antigravity-nix` | github:jacopone/antigravity-nix/v2.42.0-6194469217894400 | nixpkgs |
+| `antigravity-nix` | github:jacopone/antigravity-nix/v2.43.1-4643048328658944 | nixpkgs |
 | `disko` | github:nix-community/disko | nixpkgs |
-| `gaze` | github:GunduLabs/gaze/v0.6.2 | nixpkgs |
+| `gaze` | github:GunduLabs/gaze/v0.7.0 | nixpkgs |
 | `home-manager` | github:nix-community/home-manager | nixpkgs |
 | `i-have-adhd` | github:ayghri/i-have-adhd/v0.5.0 | none |
 | `impermanence` | github:nix-community/impermanence | nixpkgs |
